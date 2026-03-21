@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 11:49:07 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/21 14:21:10 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/21 14:28:20 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,6 +149,9 @@ bool Date::validateDateStr(const std::string& datestr, char delim)
   return true;
 }
 
+// @brief validate the syntax of a given datestr
+//
+// Using a small state machine here in order to train it for bigger projects.
 bool Date::_valiDateSyntax(const std::string& datestr,
     char                                      delim,
     std::map<std::string, std::string>&       dateFields)

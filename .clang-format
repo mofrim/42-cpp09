@@ -29,7 +29,7 @@ AlignConsecutiveAssignments:
   AcrossEmptyLines: false
   AcrossComments: false
 
-## maybe one day i want this:
+## Only works properly with clang >= 22
 Cpp11BracedListStyle: true
 BreakAfterOpenBracketBracedList: true
 

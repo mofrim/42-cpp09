@@ -19,7 +19,7 @@
 InFile::InFile()
 {}
 
-InFile::InFile(const InFile& other)
+InFile::InFile(const InFile& other): 
 {
   (void)other;
 }

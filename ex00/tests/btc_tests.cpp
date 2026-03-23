@@ -1,0 +1,29 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   btc_tests.cpp                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/03/23 16:01:32 by fmaurer           #+#    #+#             */
+/*   Updated: 2026/03/23 16:35:43 by fmaurer          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "btc_tests.hpp"
+
+int main()
+{
+  print_test_section_header("CSVParser tests");
+  {
+    CSVParser_test_header0();
+    nl();
+    CSVParser_test_header1();
+    nl();
+    CSVParser_test_header2();
+    nl();
+    CSVParser_test_header3();
+  }
+
+  return 0;
+}

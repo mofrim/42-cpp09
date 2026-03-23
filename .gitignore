@@ -6,3 +6,4 @@ ex*/*
 !ex*/*.h
 !ex*/*.sh
 !ex*/Makefile
+!ex*/tests

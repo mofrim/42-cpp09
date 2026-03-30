@@ -6,7 +6,7 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/03/21 10:56:43 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/03/30 16:43:39 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,12 +16,14 @@ NAME 		= btc
 
 VPATH 	= .
 MAIN  	= main.cpp
-SRC			= BitcoinExchange.cpp CSVParser.cpp InFile.cpp Date.cpp
+SRC			= BitcoinExchange.cpp CSVParser.cpp InFile.cpp Date.cpp CSVTable.cpp \
+					utils.cpp
 OBJDIR	= obj
 OBJS		= $(patsubst %.cpp,$(OBJDIR)/%.o,$(SRC))
 CFLAGS	= -Wall -Werror -Wextra -std=c++98
 CPP			= c++
-HDR			= BitcoinExchange.hpp CSVParser.hpp InFile.hpp Date.hpp
+HDR			= BitcoinExchange.hpp CSVParser.hpp InFile.hpp Date.hpp CSVTable.hpp \
+					utils.hpp
 
 all: $(NAME)
 
@@ -57,4 +59,14 @@ _test: $(SRC) $(HDR) _test.cpp
 	$(CPP) $(CFLAGS) -g -o _test $(SRC) _test.cpp
 	./_test
 
-.PHONY: all clean fclean re bear run valgrind _test
+TEST_DIR = tests
+TEST_SRCS_BASE = btc_tests.cpp test_utils.cpp
+TEST_SRCS_FILES = CSVParser_tests.cpp Date_tests.cpp
+TEST_SRCS = $(patsubst %.cpp,$(TEST_DIR)/%.cpp,$(TEST_SRCS_BASE))
+TEST_SRCS += $(patsubst %.cpp,$(TEST_DIR)/%.cpp,$(TEST_SRCS_FILES))
+TESTHDR = $(TEST_DIR)/all_tests.hpp
+tests: $(TEST_SRCS) $(SRC)
+	$(CPP) $(CFLAGS) -I. -o btc_tests $^
+	./btc_tests
+
+.PHONY: all clean fclean re bear run valgrind _test tests

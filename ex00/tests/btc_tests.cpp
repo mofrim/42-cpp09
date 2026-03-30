@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 16:01:32 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/23 16:35:43 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/30 16:45:17 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,15 @@ int main()
     CSVParser_test_header2();
     nl();
     CSVParser_test_header3();
+  }
+
+  nl();
+
+  print_test_section_header("Date tests");
+  {
+    Date_test0();
+    nl();
+    Date_test1();
   }
 
   return 0;

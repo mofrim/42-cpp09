@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 11:49:07 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/21 14:28:20 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/23 13:48:07 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -215,4 +215,32 @@ bool Date::_valiDateSemantics(std::map<std::string, std::string>& dateFields)
 bool Date::is_leap(uint16_t year)
 {
   return (year % 400 == 0) || (year % 100 != 0 && year % 4 == 0);
+}
+
+// need this for being able to use Date as key in std::map
+bool Date::operator==(const Date& o) const
+{
+  if (_year == o._year && _month == o._month && _day == o._day &&
+      _delim == o._delim)
+    return true;
+  return false;
+}
+
+bool Date::operator<(const Date& o) const
+{
+  if (_year > o._year)
+    return false;
+  if (_year == o._year && _month > o._month)
+    return false;
+  if (_year == o._year && _month == o._month && _day > o._day)
+    return false;
+
+  return true;
+}
+
+bool Date::operator<=(const Date& o) const
+{
+  if (*this < o || *this == o)
+    return true;
+  return false;
 }

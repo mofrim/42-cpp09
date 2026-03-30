@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 11:416:37 by fmaurer           #+#    #+# */
-/*   Updated: 2026/03/21 14:16:08 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/23 13:47:47 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,4 +62,8 @@ class Date {
     static bool is_valid_date(const std::string& year,
         const std::string&                       month,
         const std::string&                       day);
+
+    bool operator==(const Date& o) const;
+    bool operator<(const Date& o) const;
+    bool operator<=(const Date& o) const;
 };

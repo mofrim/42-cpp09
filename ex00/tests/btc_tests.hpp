@@ -6,13 +6,14 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 15:58:22 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/30 16:45:03 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/30 17:15:33 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
 #include "CSVParser.hpp"
+#include "CSVTable.hpp"
 #include "Date.hpp"
 #include "InFile.hpp"
 #include "test_utils.hpp"
@@ -31,3 +32,6 @@ void CSVParser_test_header3();
 // Date
 void Date_test0();
 void Date_test1();
+
+// CSVTable
+void CSVTable_test0();

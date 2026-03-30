@@ -6,11 +6,13 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:43:11 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/23 13:52:04 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/30 17:10:02 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "CSVTable.hpp"
+
+#include <iostream>
 
 // --------------------------------=[ OCF ]=-------------------------------- //
 
@@ -97,6 +99,16 @@ void CSVTable::setHeader(const std::string& col0, const std::string& col1)
 void CSVTable::setHeader(std::map<int, std::string> h)
 {
   _header = h;
+}
+
+void CSVTable::print()
+{
+  std::cout << _header[0] << _sep << _header[1] << std::endl;
+  std::map<Date, float>::iterator it = _rows.begin();
+  while (it != _rows.end()) {
+    std::cout << it->first << _sep << it->second << std::endl;
+    it++;
+  }
 }
 
 CSVTable::RowNotFoundException::RowNotFoundException(const std::string& msg):

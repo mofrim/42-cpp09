@@ -6,12 +6,11 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:14 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/21 14:17:51 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/30 16:28:47 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "BitcoinExchange.hpp"
-#include "Date.hpp"
 #include "InFile.hpp"
 
 #include <iostream>
@@ -36,12 +35,10 @@ int main(int ac, char **av)
     return 1;
   }
 
-  // BitcoinExchange btc(dbFile, dataFile);
-  // btc.printValues();
+  BitcoinExchange btc(dbFile);
 
-  Date miep("1999-12-31");
-
-  std::cout << "miep: " << miep.getDateStr() << std::endl;
+  if (!btc.init())
+    return 1;
 
   return 0;
 }

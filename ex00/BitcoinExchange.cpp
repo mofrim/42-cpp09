@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:55 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/23 14:17:30 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/30 17:45:11 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,9 +71,28 @@ void BitcoinExchange::printValues() const
 
 bool BitcoinExchange::_parseDB()
 {
-  _db.setHeader(CSVParser::parseHeader(_dbFile, ','));
+  try {
+    _db.setHeader(CSVParser::parseHeader(_dbFile, ','));
+  } catch (const CSVParser::HeaderException& e) {
+    return false;
+  }
+
+  // DEBUG:
   std::cout << "_db.getHeader()[0]: " << _db.getHeader()[0] << std::endl;
   std::cout << "_db.getHeader()[1]: " << _db.getHeader()[1] << std::endl;
+
+  std::string line;
+  while (!std::getline(_dbFile.getFile(), line).eof()) {
+    std::pair<Date, float> row;
+    try {
+      row = CSVParser::parseRow(line);
+    } catch (const CSVParser::RowException& e) {
+      return false;
+    }
+    _db.addRow(row.first, row.second);
+  }
+
+  _db.print();
 
   return true;
 }

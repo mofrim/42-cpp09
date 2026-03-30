@@ -6,7 +6,7 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/03/30 16:43:39 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/03/30 17:20:40 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -61,7 +61,7 @@ _test: $(SRC) $(HDR) _test.cpp
 
 TEST_DIR = tests
 TEST_SRCS_BASE = btc_tests.cpp test_utils.cpp
-TEST_SRCS_FILES = CSVParser_tests.cpp Date_tests.cpp
+TEST_SRCS_FILES = CSVParser_tests.cpp Date_tests.cpp CSVTable_tests.cpp
 TEST_SRCS = $(patsubst %.cpp,$(TEST_DIR)/%.cpp,$(TEST_SRCS_BASE))
 TEST_SRCS += $(patsubst %.cpp,$(TEST_DIR)/%.cpp,$(TEST_SRCS_FILES))
 TESTHDR = $(TEST_DIR)/all_tests.hpp

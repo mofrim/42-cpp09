@@ -6,13 +6,14 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 15:33:47 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/21 14:26:55 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/30 17:42:46 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "CSVParser.hpp"
 
-#include <exception>
+#include <cstdlib>
+#include <iostream>
 
 // --------------------------------=[ OCF ]=-------------------------------- //
 
@@ -35,13 +36,54 @@ CSVParser::~CSVParser()
 
 // ------------------------------=[ OCF end ]=------------------------------ //
 
-CSVParser::CSVParser(std::fstream& file)
+// TODO: implement _verifyHeader which scans the header for the seperator and
+// complains if it finds more than one sep.
+std::map<int, std::string> CSVParser::parseHeader(InFile& file, char sep)
 {
-  if (!file.is_open() || !file.bad())
-    throw std::runtime_error("CSVParser: could not parse file");
+  std::string head;
+  if (std::getline(file.getFile(), head).bad())
+    throw HeaderException("failed getting header");
+
+  int i = 0;
+  for (std::string::iterator it = head.begin(); it != head.end(); it++)
+    if (*it == sep)
+      i++;
+  if (i != 1)
+    throw HeaderException(
+        "exactly 2 columns devided by 1 separator required in header");
+  std::map<int, std::string> header;
+  file.getFile().seekg(0);
+  if (std::getline(file.getFile(), header[0], sep).bad())
+    throw HeaderException("failed getting header");
+  if (std::getline(file.getFile(), header[1]).bad())
+    throw HeaderException("failed getting header");
+
+  return header;
 }
 
-// NEXT:
-// - parse header and derive delimiter from it (allow only certain non-word
-// chars to be delim)
-// - parse the file
+std::pair<Date, float> CSVParser::parseRow(const std::string& r, char sep)
+{
+  int                         i = 0;
+  std::string::const_iterator sep_pos;
+
+  for (std::string::const_iterator it = r.begin(); it != r.end(); it++)
+    if (*it == sep) {
+      i++;
+      sep_pos = it;
+    }
+  if (i != 1)
+    throw RowException(
+        "exactly 2 columns devided by 1 separator required in row");
+  // TODO: add checks here
+  Date  d(std::string(r.begin(), sep_pos));
+  float f = atof(std::string(sep_pos + 1, r.end()).c_str());
+  return std::pair<Date, float>(d, f);
+}
+
+CSVParser::HeaderException::HeaderException(const std::string& msg):
+  std::runtime_error("CSVParser::HeaderException: " + msg)
+{}
+
+CSVParser::RowException::RowException(const std::string& msg):
+  std::runtime_error("CSVParser::RowException: " + msg)
+{}

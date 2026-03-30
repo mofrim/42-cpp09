@@ -6,13 +6,14 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 11:416:37 by fmaurer           #+#    #+# */
-/*   Updated: 2026/03/23 13:47:47 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/30 17:13:21 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
 #include <map>
+#include <ostream>
 #include <stdexcept>
 #include <stdint.h>
 #include <string>
@@ -67,3 +68,5 @@ class Date {
     bool operator<(const Date& o) const;
     bool operator<=(const Date& o) const;
 };
+
+std::ostream& operator<<(std::ostream& os, const Date& d);

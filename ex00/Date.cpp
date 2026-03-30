@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 11:49:07 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/23 13:48:07 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/30 17:14:00 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -243,4 +243,12 @@ bool Date::operator<=(const Date& o) const
   if (*this < o || *this == o)
     return true;
   return false;
+}
+
+// -----------------------=[ out-of-class operator ]=----------------------- //
+
+std::ostream& operator<<(std::ostream& os, const Date& d)
+{
+  os << d.getDateStr();
+  return os;
 }

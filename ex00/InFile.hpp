@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 08:58:04 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/21 10:42:31 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/23 12:52:10 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,12 @@ class InFile {
     std::string  _fname;
     std::fstream _file;
 
-    // will not use them
-    InFile();
-    InFile(const InFile& other);
+    // will not use this
     InFile& operator=(const InFile& other);
 
   public:
+    InFile();
+    InFile(const InFile& other);
     ~InFile();
     InFile(const char *fname);
 

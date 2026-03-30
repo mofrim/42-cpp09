@@ -6,27 +6,30 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:43:11 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/23 12:08:09 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/23 13:52:04 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "CSVTable.hpp"
 
-#include <iostream>
-
 // --------------------------------=[ OCF ]=-------------------------------- //
 
-CSVTable::CSVTable()
-{}
+CSVTable::CSVTable(): _rows(), _sep(',')
+{
+  _header[0] = "null";
+  _header[1] = "null";
+}
 
-CSVTable::CSVTable(const CSVTable& o): _rows(o._rows), _sep(o._sep)
+CSVTable::CSVTable(const CSVTable& o):
+  _header(o._header), _rows(o._rows), _sep(o._sep)
 {}
 
 CSVTable& CSVTable::operator=(const CSVTable& o)
 {
   if (this != &o) {
-    _rows = o._rows;
-    _sep  = o._sep;
+    _header = o._header;
+    _rows   = o._rows;
+    _sep    = o._sep;
   }
   return (*this);
 }
@@ -78,6 +81,22 @@ float CSVTable::getVal(const std::string& datestr)
     return _rows[date];
   throw RowNotFoundException(
       "count not find row with date " + date.getDateStr());
+}
+
+std::map<int, std::string> CSVTable::getHeader()
+{
+  return _header;
+}
+
+void CSVTable::setHeader(const std::string& col0, const std::string& col1)
+{
+  _header[0] = col0;
+  _header[1] = col1;
+}
+
+void CSVTable::setHeader(std::map<int, std::string> h)
+{
+  _header = h;
 }
 
 CSVTable::RowNotFoundException::RowNotFoundException(const std::string& msg):

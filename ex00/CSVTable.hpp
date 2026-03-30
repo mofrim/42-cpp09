@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:33:36 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/23 12:07:40 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/23 13:51:18 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,9 @@
 
 class CSVTable {
   private:
-    std::map<Date, float> _rows;
-    char                  _sep;
+    std::map<int, std::string> _header;
+    std::map<Date, float>      _rows;
+    char                       _sep;
 
   public:
     CSVTable();
@@ -31,12 +32,16 @@ class CSVTable {
     CSVTable& operator=(const CSVTable& other);
     ~CSVTable();
 
-    void                   addRow(const Date& date, const float& val);
-    void                   delRow(const Date& date);
-    std::pair<Date, float> getRow(const Date& date);
-    std::pair<Date, float> getRow(const std::string& datestr);
-    float                  getVal(const Date& date);
-    float                  getVal(const std::string& datestr);
+    void                       addRow(const Date& date, const float& val);
+    void                       delRow(const Date& date);
+    std::pair<Date, float>     getRow(const Date& date);
+    std::pair<Date, float>     getRow(const std::string& datestr);
+    float                      getVal(const Date& date);
+    float                      getVal(const std::string& datestr);
+    std::map<int, std::string> getHeader();
+
+    void setHeader(const std::string& col0, const std::string& col1);
+    void setHeader(std::map<int, std::string>);
 
     class RowNotFoundException: public std::runtime_error {
       public:

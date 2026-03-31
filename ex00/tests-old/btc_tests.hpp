@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 15:58:22 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/30 17:15:33 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/30 22:38:30 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,11 @@ void CSVParser_test_header0();
 void CSVParser_test_header1();
 void CSVParser_test_header2();
 void CSVParser_test_header3();
+void CSVParser_test_row0();
+void CSVParser_test_row1();
+void CSVParser_test_row2();
+void CSVParser_test_row3();
+void CSVParser_test_row4();
 
 // Date
 void Date_test0();

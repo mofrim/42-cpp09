@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 16:02:20 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/23 16:57:40 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/30 22:38:10 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,4 +71,101 @@ void CSVParser_test_header3()
   assert(head[0] == "date");
   assert(head[1] == "exchange_rate");
   print_test_result(true, "correct file with space caused no exception");
+}
+
+void CSVParser_test_row0()
+{
+  print_test_topic("CSVParser::parseRow", "everything fine");
+
+  std::string            r0("1912-12-04,123.5");
+  std::pair<Date, float> p0;
+
+  try {
+    p0 = CSVParser::parseRow(r0);
+  } catch (const CSVParser::RowException& e) {
+    return;
+  }
+  std::cout << "p0.first: " << p0.first << ", p0.second: " << p0.second
+            << std::endl;
+  print_test_result(true, "lgtm");
+}
+
+void CSVParser_test_row1()
+{
+  print_test_topic("CSVParser::parseRow", "bad date");
+
+  std::string            r0("1912-13-04,123.5");
+  std::pair<Date, float> p0;
+  bool                   caught_exception = false;
+
+  try {
+    p0 = CSVParser::parseRow(r0);
+  } catch (const CSVParser::RowException& e) {
+    caught_exception = true;
+  }
+
+  std::cout << "p0.first: " << p0.first << ", p0.second: " << p0.second
+            << std::endl;
+  assert(caught_exception);
+  print_test_result(true, "lgtm");
+}
+
+void CSVParser_test_row2()
+{
+  print_test_topic("CSVParser::parseRow", "bad everything");
+
+  std::string            r0("askdjlasjdlajsdj");
+  std::pair<Date, float> p0;
+  bool                   caught_exception = false;
+
+  try {
+    p0 = CSVParser::parseRow(r0);
+  } catch (const CSVParser::RowException& e) {
+    caught_exception = true;
+  }
+
+  std::cout << "p0.first: " << p0.first << ", p0.second: " << p0.second
+            << std::endl;
+  assert(caught_exception);
+  print_test_result(true, "lgtm");
+}
+
+void CSVParser_test_row3()
+{
+  print_test_topic("CSVParser::parseRow", "empty row");
+
+  std::string            r0("");
+  std::pair<Date, float> p0;
+  bool                   caught_exception = false;
+
+  try {
+    p0 = CSVParser::parseRow(r0);
+  } catch (const CSVParser::RowException& e) {
+    caught_exception = true;
+  }
+
+  std::cout << "p0.first: " << p0.first << ", p0.second: " << p0.second
+            << std::endl;
+  assert(caught_exception);
+  print_test_result(true, "lgtm");
+}
+
+void CSVParser_test_row4()
+{
+  print_test_topic("CSVParser::parseRow", "no float");
+
+  std::string            r0("1895-01-24,123123u123129808");
+  std::pair<Date, float> p0;
+  bool                   caught_exception = false;
+
+  try {
+    p0 = CSVParser::parseRow(r0);
+  } catch (const CSVParser::RowException& e) {
+    caught_exception = true;
+  }
+
+  std::cout << "p0.first: " << p0.first << ", p0.second: " << p0.second
+            << std::endl;
+  assert(caught_exception);
+  print_test_result(true, "lgtm");
 }

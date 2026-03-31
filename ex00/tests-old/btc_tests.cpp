@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 16:01:32 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/30 17:20:21 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/03/30 22:39:04 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int main()
 {
-  print_test_section_header("CSVParser tests");
+  print_test_section_header("CSVParser::parseHeader tests");
   {
     CSVParser_test_header0();
     nl();
@@ -23,6 +23,21 @@ int main()
     CSVParser_test_header2();
     nl();
     CSVParser_test_header3();
+  }
+
+  nl();
+
+  print_test_section_header("CSVParser::parseRow tests");
+  {
+    CSVParser_test_row0();
+    nl();
+    CSVParser_test_row1();
+    nl();
+    CSVParser_test_row2();
+    nl();
+    CSVParser_test_row3();
+    nl();
+    CSVParser_test_row4();
   }
 
   nl();

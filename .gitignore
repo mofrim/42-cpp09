@@ -6,9 +6,6 @@ _play/
 .cache
 !/ex*/*.cpp
 !/ex*/*.hpp
-!/ex*/**/*.cpp
-!/ex*/**/*.hpp
-!/ex*/**/*.sh
 !/ex*/Makefile
 !/ex*/src
 !/ex*/inc

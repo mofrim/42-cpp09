@@ -29,8 +29,8 @@ void print_test_section_header(const std::string& title)
 
 void print_test_topic(const std::string& sec, const std::string& what)
 {
-  std::cout << "\e[34m[\e[33m" << sec << "\e[34m] " << what << "\e[0m"
-            << std::endl;
+  std::cout << "\e[34m------=[\e[33m " << sec << "\e[34m " << what
+            << " ]=------\e[0m" << std::endl;
 }
 
 void print_test_result(bool res, const std::string& msg)

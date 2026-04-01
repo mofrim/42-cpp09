@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 13:06:35 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/01 16:31:55 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/01 16:34:58 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,12 +166,13 @@ void CSVParser_test_row4()
     p0 = CSVParser::parseRow(r0);
   } catch (const CSVParser::RowException& e) {
     caught_exception = true;
+    print_test_result(true, "wrong float caused exeception");
   }
 
   std::cout << "p0.first: " << p0.first << ", p0.second: " << p0.second
             << std::endl;
+  print_test_result(false, "wrong float should have caused exception");
   assert(caught_exception);
-  print_test_result(true, "lgtm");
 }
 
 // test logic goes here, for any failure return (-1) or throw exception.

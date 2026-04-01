@@ -34,6 +34,7 @@ PROJ_HDRS = BitcoinExchange.hpp  CSVParser.hpp  CSVTable.hpp  Date.hpp  InFile.h
 TEST_SRCS			= test_main.cpp \
 								test_utils.cpp \
 		test_CSVParser.cpp \
+		test_CSVTable.cpp \
 		test_Date.cpp 
 
 TEST_HDRS			= test_utils.hpp

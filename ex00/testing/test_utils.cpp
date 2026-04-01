@@ -24,7 +24,8 @@ void nl()
 
 void print_test_section_header(const std::string& title)
 {
-  std::cout << "\e[35m[TESTING] __" << title << "__" << "\e[0m" << std::endl;
+  std::cout << "\e[35m========[ TESTING " << title << " ]========" << "\e[0m"
+            << std::endl;
 }
 
 void print_test_topic(const std::string& sec, const std::string& what)

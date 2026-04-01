@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 13:06:35 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/01 16:34:58 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/01 17:09:05 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -195,7 +195,7 @@ int _test_CSVParser()
 void test_CSVParser()
 {
   int ret = 0;
-  print_test_section_header("CSVParser test section header");
+  print_test_section_header("CSVParser Tests");
   try {
     ret = _test_CSVParser();
   } catch (const std::exception& e) {

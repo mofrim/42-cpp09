@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 13:06:35 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/01 16:13:49 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/01 17:09:36 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int _test_Date()
 void test_Date()
 {
   int ret = 0;
-  print_test_section_header("Date tests");
+  print_test_section_header("Date");
   try {
     ret = _test_Date();
   } catch (const std::exception& e) {
@@ -72,6 +72,6 @@ void test_Date()
   if (ret == -1) {
     print_test_result(false, "Test \"test_Date\" failed with -1");
   }
-  print_test_section_header("Date tests");
+  print_test_section_header("Date");
   print_test_result(true, "all tests in \"test_Date.cpp\" succeeded =)");
 }

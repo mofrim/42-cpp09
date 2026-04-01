@@ -26,8 +26,10 @@ fi
 # test_fname=$(echo $1.cpp)
 test_fname="$TEST_FILES_DIR/test_$1.cpp"
 if [ -e $test_fname ]; then
-	echo ">> errror: test file already exists!"
+	echo ">>> errror: test file already exists!"
 	exit 1
 fi
-cp $TEMPLATE_DIR/test_template.cpp $test_fname
+cp $TEMPLATE_DIR/test-template.cpp $test_fname
 sed -i "s/template/$1/" $test_fname
+
+echo ">>> $test_fname is waiting for you"

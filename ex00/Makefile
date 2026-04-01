@@ -6,7 +6,7 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/04/01 15:55:41 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/04/01 16:21:41 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -63,7 +63,7 @@ re: fclean $(NAME)
 
 tests:
 	@cd testing && ./update_tests.sh
-	@make -C tests
+	@make -C testing
 	@testing/run_tests
 
 tests-clean:

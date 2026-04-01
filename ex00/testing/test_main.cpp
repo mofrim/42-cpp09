@@ -2,6 +2,8 @@
 #include "test_utils.hpp"
 int main()
 {
+	test_CSVParser();
+	nl();
 	test_Date();
 	nl();
 }

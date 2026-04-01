@@ -1,9 +1,9 @@
 [
   {
     "arguments": [
-      "/nix/store/vr15iyyykg9zai6fpgvhcgyw7gckl78w-gcc-wrapper-14.3.0/bin/c++",
-      "-I",
-      "../inc",
+      "/nix/store/r2znfdnklgb6bfr5nj4nb3kwsjsa7dff-clang-wrapper-22.1.0-rc3/bin/c++",
+      "-I../inc",
+      "-I.",
       "-Wall",
       "-Werror",
       "-Wextra",
@@ -11,18 +11,18 @@
       "-g",
       "-c",
       "-o",
-      "obj/test-main.o",
-      "test-main.cpp"
+      "obj/test_main.o",
+      "test_main.cpp"
     ],
-    "directory": "/home/frido/c0de/42/theCore/18-webserv/webserv/tests",
-    "file": "/home/frido/c0de/42/theCore/18-webserv/webserv/tests/test-main.cpp",
-    "output": "/home/frido/c0de/42/theCore/18-webserv/webserv/tests/obj/test-main.o"
+    "directory": "/home/frido/c0de/42/CC/12-cpp/cpp09/ex00/testing",
+    "file": "/home/frido/c0de/42/CC/12-cpp/cpp09/ex00/testing/test_main.cpp",
+    "output": "/home/frido/c0de/42/CC/12-cpp/cpp09/ex00/testing/obj/test_main.o"
   },
   {
     "arguments": [
-      "/nix/store/vr15iyyykg9zai6fpgvhcgyw7gckl78w-gcc-wrapper-14.3.0/bin/c++",
-      "-I",
-      "../inc",
+      "/nix/store/r2znfdnklgb6bfr5nj4nb3kwsjsa7dff-clang-wrapper-22.1.0-rc3/bin/c++",
+      "-I../inc",
+      "-I.",
       "-Wall",
       "-Werror",
       "-Wextra",
@@ -30,11 +30,30 @@
       "-g",
       "-c",
       "-o",
-      "obj/test-utils.o",
-      "test-utils.cpp"
+      "obj/test_utils.o",
+      "test_utils.cpp"
     ],
-    "directory": "/home/frido/c0de/42/theCore/18-webserv/webserv/tests",
-    "file": "/home/frido/c0de/42/theCore/18-webserv/webserv/tests/test-utils.cpp",
-    "output": "/home/frido/c0de/42/theCore/18-webserv/webserv/tests/obj/test-utils.o"
+    "directory": "/home/frido/c0de/42/CC/12-cpp/cpp09/ex00/testing",
+    "file": "/home/frido/c0de/42/CC/12-cpp/cpp09/ex00/testing/test_utils.cpp",
+    "output": "/home/frido/c0de/42/CC/12-cpp/cpp09/ex00/testing/obj/test_utils.o"
+  },
+  {
+    "arguments": [
+      "/nix/store/r2znfdnklgb6bfr5nj4nb3kwsjsa7dff-clang-wrapper-22.1.0-rc3/bin/c++",
+      "-I../inc",
+      "-I.",
+      "-Wall",
+      "-Werror",
+      "-Wextra",
+      "-std=c++98",
+      "-g",
+      "-c",
+      "-o",
+      "obj/test_Date.o",
+      "./tests/test_Date.cpp"
+    ],
+    "directory": "/home/frido/c0de/42/CC/12-cpp/cpp09/ex00/testing",
+    "file": "/home/frido/c0de/42/CC/12-cpp/cpp09/ex00/testing/tests/test_Date.cpp",
+    "output": "/home/frido/c0de/42/CC/12-cpp/cpp09/ex00/testing/obj/test_Date.o"
   }
 ]

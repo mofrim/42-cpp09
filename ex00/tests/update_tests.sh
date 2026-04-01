@@ -11,9 +11,9 @@ set -euo pipefail
 # -------------------------=[ configurable things ]=------------------------- #
 
 TESTSCPPDIR=tests_cpp_dir
-wsrv_makefile="../Makefile"
-mainfile="test-main.cpp"
-testhdr="tests.hpp"
+PROJ_MAKEFILE="../Makefile"
+TEST_MAIN="test-main.cpp"
+TEST_HDR="tests.hpp"
 
 # -------------------------------=[ the rest ]=------------------------------- #
 
@@ -34,35 +34,35 @@ for tf in TESTSCPPDIR/*; do
 done
 
 # populating test_main.cpp:
-echo "#include \"test-utils.hpp\"" > $mainfile
+echo "#include \"test-utils.hpp\"" > $TEST_MAIN
 if [ $? -ne 0 ]; then
 	echo "error writing to test_main.cpp"
 	exit 1
 fi
 
-echo "#include \"tests.hpp\"" >> $mainfile
-echo "int main()" >> $mainfile
+echo "#include \"tests.hpp\"" >> $TEST_MAIN
+echo "int main()" >> $TEST_MAIN
 
-echo "{" >> $mainfile
+echo "{" >> $TEST_MAIN
 for func in ${tf_fun_arr[@]}; do
-	echo -e "\tprint_test_file_header(\"$func\");" >> $mainfile
-	echo -e "\t$func();" >> $mainfile
+	echo -e "\tprint_test_file_header(\"$func\");" >> $TEST_MAIN
+	echo -e "\t$func();" >> $TEST_MAIN
 done
-echo "}" >> $mainfile
+echo "}" >> $TEST_MAIN
 
 # populating tests.hpp:
 
-echo "#ifndef TESTS_HPP" > $testhdr
+echo "#ifndef TESTS_HPP" > $TEST_HDR
 if [ $? -ne 0 ]; then
 	echo "error writing to tests.hpp"
 	exit 1
 fi
-echo "#define TESTS_HPP" >> $testhdr
+echo "#define TESTS_HPP" >> $TEST_HDR
 
 for func in ${tf_fun_arr[@]}; do
-	echo -e "void $func();" >> $testhdr
+	echo -e "void $func();" >> $TEST_HDR
 done
-echo "#endif" >> $testhdr
+echo "#endif" >> $TEST_HDR
 
 # testing makefile
 
@@ -82,6 +82,3 @@ hpp_files=$(ls -x -w 0 ../inc)
 wsrv_hdrs=$(echo "WSRV_HDRS = $cpp_files")
 sed -i "s/WSRV_SRCS_HERE/$wsrv_srcs/" Makefile
 sed -i "s/WSRV_HDRS_HERE/$wsrv_hdrs/" Makefile
-
-
-

@@ -2,6 +2,7 @@ _resources/
 _play*/*
 ex*/*
 *.o
+ex*/obj
 .cache
 !ex*/*.cpp
 !ex*/*.hpp
@@ -11,3 +12,5 @@ ex*/*
 !ex*/Makefile.base
 !ex*/tests
 !ex*/tests-old
+!ex*/src
+!ex*/inc

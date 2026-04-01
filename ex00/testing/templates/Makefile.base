@@ -6,11 +6,11 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/03/31 19:34:45 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/04/01 16:16:18 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME 		= webserv_tests
+NAME 		= run_tests
 
 # The directories..
 #
@@ -19,8 +19,8 @@ NAME 		= webserv_tests
 # find any file in any directory listed in the VPATH. The same holds true for
 # the header files. This also applies to change-detection!
 # TL;DR: it makes things pretty easy ;)
-VPATH		= ./ ./cpp_tests/
-VPATH		+= ../src/ ../inc/
+VPATH		= ./ ./tests
+VPATH		+= ../src ../inc
 
 OBJDIR			= obj
 PROJ_OBJDIR	= ../obj
@@ -31,21 +31,20 @@ INC 			= ../inc
 PROJ_SRCS_HERE
 PROJ_HDRS_HERE
 
-TEST_SRCS			= test-main.cpp \
-								test-utils.cpp
+TEST_SRCS			= test_main.cpp \
+								test_utils.cpp
 
-TEST_HDRS			= test-utils.hpp
+TEST_HDRS			= test_utils.hpp
 
 OBJS				= $(patsubst %.cpp,$(OBJDIR)/%.o,$(TEST_SRCS))
-PROJ_OBJS		= $(patsubst %.cpp,$(PROJ_OBJDIR)/%.o,$(WSRV_SRCS))
+PROJ_OBJS		= $(patsubst %.cpp,$(PROJ_OBJDIR)/%.o,$(PROJ_SRCS))
 
-# The programs..
 CPP			= c++
 
 # compiler flags
 CFLAGS	= -Wall -Werror -Wextra -std=c++98
 CFLAGS	+= -g
-IFLAGS	= -I $(INC)
+IFLAGS	= -I$(INC) -I.
 
 all: $(NAME)
 
@@ -62,7 +61,7 @@ $(PROJ_OBJDIR):
 $(OBJDIR)/%.o: %.cpp $(HDRS) | $(OBJDIR)
 	$(CPP) $(IFLAGS) $(CFLAGS) -c $< -o $@
 
-$(PROJ_OBJDIR)/%.o: %.cpp $(HDRS) | $(PROJ_OBJDIR)
+$(PROJ_OBJDIR)/%.o: %.cpp $(PROJ_HDRS) | $(PROJ_OBJDIR)
 	$(CPP) $(IFLAGS) $(CFLAGS) -c $< -o $@
 
 $(NAME): $(OBJS) $(PROJ_OBJS)

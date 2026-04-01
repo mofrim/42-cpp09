@@ -6,11 +6,11 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/01/13 13:42:48 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/04/01 16:16:18 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME 		= webserv_tests
+NAME 		= run_tests
 
 # The directories..
 #
@@ -19,44 +19,41 @@ NAME 		= webserv_tests
 # find any file in any directory listed in the VPATH. The same holds true for
 # the header files. This also applies to change-detection!
 # TL;DR: it makes things pretty easy ;)
-VPATH		= ./ ./cpp_tests/
-VPATH		+= ../src/ ../inc/
+VPATH		= ./ ./tests
+VPATH		+= ../src ../inc
 
 OBJDIR			= obj
-WSRV_OBJDIR	= ../obj
+PROJ_OBJDIR	= ../obj
 
 INC 			= ../inc
 
 # The files..
-WSRV_SRCS = Client.cpp  Config.cpp  ConfigParser.cpp  Epoll.cpp  Logger.cpp    Request.cpp  RequestHandler.cpp  Route.cpp  ServerCfg.cpp  Server.cpp  Server_Utils.cpp  Socket.cpp  utils.cpp  Webserv.cpp  Webserv_Utils.cpp
-WSRV_HDRS = Client.cpp  Config.cpp  ConfigParser.cpp  Epoll.cpp  Logger.cpp  main.cpp  Request.cpp  RequestHandler.cpp  Route.cpp  ServerCfg.cpp  Server.cpp  Server_Utils.cpp  Socket.cpp  utils.cpp  Webserv.cpp  Webserv_Utils.cpp
+PROJ_SRCS = BitcoinExchange.cpp  CSVParser.cpp  CSVTable.cpp  Date.cpp  InFile.cpp    utils.cpp
+PROJ_HDRS = BitcoinExchange.hpp  CSVParser.hpp  CSVTable.hpp  Date.hpp  InFile.hpp  utils.hpp
 
-TEST_SRCS			= test-main.cpp \
-								test-utils.cpp \
-		test_example2.cpp \
-		test_server_init.cpp \
-		test_socket.cpp 
+TEST_SRCS			= test_main.cpp \
+								test_utils.cpp \
+		test_Date.cpp 
 
-TEST_HDRS			= test-utils.hpp
+TEST_HDRS			= test_utils.hpp
 
 OBJS				= $(patsubst %.cpp,$(OBJDIR)/%.o,$(TEST_SRCS))
-WSRV_OBJS		= $(patsubst %.cpp,$(WSRV_OBJDIR)/%.o,$(WSRV_SRCS))
+PROJ_OBJS		= $(patsubst %.cpp,$(PROJ_OBJDIR)/%.o,$(PROJ_SRCS))
 
-# The programs..
 CPP			= c++
 
 # compiler flags
 CFLAGS	= -Wall -Werror -Wextra -std=c++98
 CFLAGS	+= -g
-IFLAGS	= -I $(INC)
+IFLAGS	= -I$(INC) -I.
 
 all: $(NAME)
 
 $(OBJDIR):
 	mkdir -p $(OBJDIR)
 
-$(WSRV_OBJDIR):
-	mkdir -p $(WSRV_OBJDIR)
+$(PROJ_OBJDIR):
+	mkdir -p $(PROJ_OBJDIR)
 
 # will never try to compile HDR or any other prequesite specified after `%.cpp`.
 # this is because the `%.o` and matched against all .c-files in the current dir.
@@ -65,10 +62,10 @@ $(WSRV_OBJDIR):
 $(OBJDIR)/%.o: %.cpp $(HDRS) | $(OBJDIR)
 	$(CPP) $(IFLAGS) $(CFLAGS) -c $< -o $@
 
-$(WSRV_OBJDIR)/%.o: %.cpp $(HDRS) | $(WSRV_OBJDIR)
+$(PROJ_OBJDIR)/%.o: %.cpp $(PROJ_HDRS) | $(PROJ_OBJDIR)
 	$(CPP) $(IFLAGS) $(CFLAGS) -c $< -o $@
 
-$(NAME): $(OBJS) $(WSRV_OBJS)
+$(NAME): $(OBJS) $(PROJ_OBJS)
 	$(CPP) $(IFLAGS) $(CFLAGS) -o $@ $^
 
 clean:

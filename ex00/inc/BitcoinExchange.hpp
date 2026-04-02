@@ -6,18 +6,14 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:27 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/23 13:05:31 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/01 18:41:27 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
 #include "CSVTable.hpp"
-#include "Date.hpp"
 #include "InFile.hpp"
-
-#include <fstream>
-#include <map>
 
 class BitcoinExchange {
   private:

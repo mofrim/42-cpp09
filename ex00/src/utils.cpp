@@ -6,12 +6,14 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 16:40:02 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/30 16:29:40 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/02 07:44:26 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "utils.hpp"
 
+#include <cmath>
+#include <cstdlib>
 #include <iostream>
 
 // @brief remove leading and trailing whitespace chars from string
@@ -35,4 +37,56 @@ std::string& strip(std::string& str)
   // want, so we need to increment.
   str = std::string(it0, ++it1);
   return str;
+}
+
+void dbgPrint(const std::string& prefix, const std::string& msg)
+{
+  if (DEBUG)
+    std::cout << "\e[33m[DBG <" << prefix << ">] " << msg << "\e[0m\n";
+}
+
+// Mini-Roadmap:
+//
+//  1. write isPosFloatStr which detects a general positive float string
+//  2. use that func in `isValidInputVal` or something like that limiting the
+//  float strin to 0 <= x <= 1000
+bool isPosFloatStr(const std::string& str)
+{
+  bool dp = false;
+
+  if (str.length() == 0)
+    return false;
+
+  if (!isdigit(str[0]))
+    return false;
+
+  // only numbers like 0.[digits] are valid. not something like 0123.[digits] or
+  // 000000123.
+  if (str[0] == '0' &&
+      (str.find('.') == std::string::npos ||
+          (str.length() > 2 && str[1] != '.')))
+  {
+    dbgPrint("isPosFloatStr", "started with 0 but no dp followed: " + str);
+    return false;
+  }
+
+  for (std::string::const_iterator it = str.begin(); it != str.end(); it++) {
+    if (!isdigit(*it) && (dp || *it != '.')) {
+      dbgPrint("isPosFloatStr",
+          "more than one decimal point or other non-digit char: " + str);
+      return false;
+    }
+    if (*it == '.')
+      dp = true;
+  }
+
+  double d = strtod(str.c_str(), NULL);
+  if (((d == HUGE_VAL || d == -HUGE_VAL) && errno == ERANGE) || d > 1000.0 ||
+      d < 0)
+  {
+    dbgPrint("isPosFloatStr", "number to large negative: " + str);
+    return false;
+  }
+
+  return true;
 }

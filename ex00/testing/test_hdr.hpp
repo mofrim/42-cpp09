@@ -16,6 +16,7 @@
 #include <iostream>
 #include <map>
 #include "BitcoinExchange.hpp"
+#include "constants.hpp"
 #include "CSVParser.hpp"
 #include "CSVTable.hpp"
 #include "Date.hpp"

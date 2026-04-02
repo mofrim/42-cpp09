@@ -6,15 +6,12 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 13:06:35 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/01 17:03:14 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/01 17:37:58 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "test_hdr.hpp"
 #include "test_utils.hpp"
-
-#include <iostream>
-#include <stdexcept>
 
 // test logic goes here, for any failure return (-1) or throw exception.
 // otherwise -> success
@@ -27,7 +24,7 @@ int _test_template()
 void test_template()
 {
   int ret = 0;
-  print_test_section_header("template test section header");
+  print_test_section_header("template");
   try {
     ret = _test_template();
   } catch (const std::exception& e) {
@@ -38,5 +35,5 @@ void test_template()
   if (ret == -1) {
     print_test_result(false, "Test \"test_template\" failed with -1");
   }
-  print_test_result(false, "Test \"test_template\" succeeded =)");
+  print_test_result(true, "Test \"test_template\" succeeded =)");
 }

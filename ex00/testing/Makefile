@@ -1,10 +1,7 @@
 # **************************************************************************** #
 #                                                                              #
 #                                                         :::      ::::::::    #
-#    Makefile.base                                      :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
+#    Makefile.base                                      :+:      :+:    :+:    # +:+ +:+         +:+      # By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         # +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
 #    Updated: 2026/04/01 16:16:18 by fmaurer          ###   ########.fr        #
 #                                                                              #
@@ -29,13 +26,14 @@ INC 			= ../inc
 
 # The files..
 PROJ_SRCS = BitcoinExchange.cpp  CSVParser.cpp  CSVTable.cpp  Date.cpp  InFile.cpp    utils.cpp
-PROJ_HDRS = BitcoinExchange.hpp  CSVParser.hpp  CSVTable.hpp  Date.hpp  InFile.hpp  utils.hpp
+PROJ_HDRS = BitcoinExchange.hpp  constants.hpp  CSVParser.hpp  CSVTable.hpp  Date.hpp  InFile.hpp  utils.hpp
 
 TEST_SRCS			= test_main.cpp \
 								test_utils.cpp \
 		test_CSVParser.cpp \
 		test_CSVTable.cpp \
-		test_Date.cpp 
+		test_Date.cpp \
+		test_isPosFloatStr.cpp 
 
 TEST_HDRS			= test_utils.hpp
 
@@ -46,7 +44,12 @@ CPP			= c++
 
 # compiler flags
 CFLAGS	= -Wall -Werror -Wextra -std=c++98
-CFLAGS	+= -g
+
+# if command line var 'DBG=yes' is set activate debug options
+ifeq ($(DBG),yes)
+	CFLAGS	+= -g -DDEBUG=1
+endif
+
 IFLAGS	= -I$(INC) -I.
 
 all: $(NAME)
@@ -64,14 +67,27 @@ $(PROJ_OBJDIR):
 $(OBJDIR)/%.o: %.cpp $(HDRS) | $(OBJDIR)
 	$(CPP) $(IFLAGS) $(CFLAGS) -c $< -o $@
 
+# TODO: understand why order-only preereq is not obeyed here! Must have
+# something to do with files being in a parent dir...
 $(PROJ_OBJDIR)/%.o: %.cpp $(PROJ_HDRS) | $(PROJ_OBJDIR)
+	@mkdir -p $(PROJ_OBJDIR)
 	$(CPP) $(IFLAGS) $(CFLAGS) -c $< -o $@
 
 $(NAME): $(OBJS) $(PROJ_OBJS)
 	$(CPP) $(IFLAGS) $(CFLAGS) -o $@ $^
 
-clean:
+debug: fclean proj-clean
+	make -C .. clean
+	make DBG=yes
+
+debug-run: debug
+	./$(NAME)
+
+clean: proj-clean
 	rm -rf $(OBJDIR)
+
+proj-clean:
+	make -C .. clean
 
 bear: fclean
 	bear -- make
@@ -79,9 +95,11 @@ bear: fclean
 run: $(NAME)
 	./$(NAME)
 
-fclean: clean
+fclean: clean proj-clean
 	rm -f $(NAME)
 
 re: fclean $(NAME)
 
-.PHONY: all clean fclean re bear run
+.PHONY: all clean fclean re bear run debug debug-run proj-clean
+
+#vim: ft=make

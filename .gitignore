@@ -1,19 +1,15 @@
 _resources/
 _play/
-/ex*/*
 *.o
-/ex*/obj
+obj/
 .cache
-!/ex*/*.cpp
-!/ex*/*.hpp
-!/ex*/Makefile
-!/ex*/src
-!/ex*/inc
+core
+compile_commands.json
 
 # ex00
-!/ex00/tests-old
-/ex00/testing/*
-!/ex00/testing
-!/ex00/testing/tests
-!/ex00/testing/Makefile
-!/ex00/testing/templates
+/ex00/**/run_tests
+/ex00/**/btc
+/ex00/**/btc_tests
+/ex00/**/data.csv
+/ex00/**/input.txt
+

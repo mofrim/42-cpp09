@@ -11,10 +11,9 @@ _play/
 !/ex*/inc
 
 # ex00
-!/ex00/testing/
-/ex00/testing/*
-!/ex00/testing/tests/
 !/ex00/tests-old
+/ex00/testing/*
+!/ex00/testing
+!/ex00/testing/tests
 !/ex00/testing/Makefile
 !/ex00/testing/templates
-

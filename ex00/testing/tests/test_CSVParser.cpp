@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 13:06:35 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/01 17:09:05 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/03 21:07:31 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 #include "test_utils.hpp"
 
 #include <iostream>
-#include <stdexcept>
 
 void CSVParser_test_header0()
 {
@@ -25,7 +24,7 @@ void CSVParser_test_header0()
   try {
     std::map<int, std::string> head = CSVParser::parseHeader(f);
   } catch (const std::exception& e) {
-    print_test_result(true, "empty file caused exception");
+    print_test_result(OK, "empty file caused exception");
   }
 }
 
@@ -38,7 +37,7 @@ void CSVParser_test_header1()
   try {
     std::map<int, std::string> head = CSVParser::parseHeader(f);
   } catch (const std::exception& e) {
-    print_test_result(true, "only-newline-file caused exception");
+    print_test_result(OK, "only-newline-file caused exception");
   }
 }
 
@@ -51,10 +50,10 @@ void CSVParser_test_header2()
   try {
     std::map<int, std::string> head = CSVParser::parseHeader(f);
   } catch (const std::exception& e) {
-    print_test_result(false, "correct file caused exception");
+    print_test_result(KO, "correct file caused exception");
     assert(false);
   }
-  print_test_result(true, "correct file caused no exception");
+  print_test_result(OK, "correct file caused no exception");
 }
 
 void CSVParser_test_header3()
@@ -67,14 +66,14 @@ void CSVParser_test_header3()
   try {
     head = CSVParser::parseHeader(f);
   } catch (const std::exception& e) {
-    print_test_result(false, "correct file with space caused exception");
+    print_test_result(KO, "correct file with space caused exception");
     assert(false);
   }
   std::cout << "strip(head[0]): '" << strip(head[0]) << "'" << std::endl;
   std::cout << "strip(head[1]): '" << strip(head[1]) << "'" << std::endl;
   assert(head[0] == "date");
   assert(head[1] == "exchange_rate");
-  print_test_result(true, "correct file with space caused no exception");
+  print_test_result(OK, "correct file with space caused no exception");
 }
 
 void CSVParser_test_row0()
@@ -91,7 +90,7 @@ void CSVParser_test_row0()
   }
   std::cout << "p0.first: " << p0.first << ", p0.second: " << p0.second
             << std::endl;
-  print_test_result(true, "lgtm");
+  print_test_result(OK, "lgtm");
 }
 
 void CSVParser_test_row1()
@@ -111,7 +110,7 @@ void CSVParser_test_row1()
   std::cout << "p0.first: " << p0.first << ", p0.second: " << p0.second
             << std::endl;
   assert(caught_exception);
-  print_test_result(true, "lgtm");
+  print_test_result(OK, "lgtm");
 }
 
 void CSVParser_test_row2()
@@ -131,7 +130,7 @@ void CSVParser_test_row2()
   std::cout << "p0.first: " << p0.first << ", p0.second: " << p0.second
             << std::endl;
   assert(caught_exception);
-  print_test_result(true, "lgtm");
+  print_test_result(OK, "lgtm");
 }
 
 void CSVParser_test_row3()
@@ -151,7 +150,7 @@ void CSVParser_test_row3()
   std::cout << "p0.first: " << p0.first << ", p0.second: " << p0.second
             << std::endl;
   assert(caught_exception);
-  print_test_result(true, "lgtm");
+  print_test_result(OK, "lgtm");
 }
 
 void CSVParser_test_row4()
@@ -166,12 +165,13 @@ void CSVParser_test_row4()
     p0 = CSVParser::parseRow(r0);
   } catch (const CSVParser::RowException& e) {
     caught_exception = true;
-    print_test_result(true, "wrong float caused exeception");
+    print_test_result(OK, "wrong float caused exeception");
+    return;
   }
 
   std::cout << "p0.first: " << p0.first << ", p0.second: " << p0.second
             << std::endl;
-  print_test_result(false, "wrong float should have caused exception");
+  print_test_result(KO, "wrong float should have caused exception");
   assert(caught_exception);
 }
 
@@ -199,12 +199,12 @@ void test_CSVParser()
   try {
     ret = _test_CSVParser();
   } catch (const std::exception& e) {
-    print_test_result(false,
+    print_test_result(OK,
         "Test \"test_CSVParser\" failed with following exception:\n" +
             std::string(e.what()));
   }
   if (ret == -1) {
-    print_test_result(false, "Test \"test_CSVParser\" failed with -1");
+    print_test_result(KO, "Test \"test_CSVParser\" failed with -1");
   }
-  print_test_result(false, "Test \"test_CSVParser\" succeeded =)");
+  print_test_result(OK, "Test \"test_CSVParser\" succeeded =)");
 }

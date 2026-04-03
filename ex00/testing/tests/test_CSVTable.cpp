@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 13:06:35 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/01 17:03:25 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/03 21:08:25 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,12 +31,12 @@ void test_CSVTable()
   try {
     ret = _test_CSVTable();
   } catch (const std::exception& e) {
-    print_test_result(false,
+    print_test_result(KO,
         "Test \"test_CSVTable\" failed with following exception:\n" +
             std::string(e.what()));
   }
   if (ret == -1) {
-    print_test_result(false, "Test \"test_CSVTable\" failed with -1");
+    print_test_result(KO, "Test \"test_CSVTable\" failed with -1");
   }
-  print_test_result(false, "Test \"test_CSVTable\" succeeded =)");
+  print_test_result(OK, "Test \"test_CSVTable\" succeeded =)");
 }

@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 16:00:31 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/01 16:01:13 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/03 21:09:30 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,3 +15,4 @@
 #include <cassert>
 #include <iostream>
 #include <map>
+#include <stdexcept>

@@ -1,24 +1,46 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.cpp                                          :+:      :+:    :+:   */
+/*   Utils.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 16:40:02 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/03 15:52:59 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/03 21:20:29 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "utils.hpp"
+#include "Utils.hpp"
+#include "constants.hpp"
 
 #include <cmath>
 #include <cstdlib>
 #include <iostream>
 #include <limits>
 
+// --------------------------------=[ OCF ]=-------------------------------- //
+
+Utils::Utils()
+{}
+
+Utils::Utils(const Utils& other)
+{
+  (void)other;
+}
+
+Utils& Utils::operator=(const Utils& other)
+{
+  (void)other;
+  return (*this);
+}
+
+Utils::~Utils()
+{}
+
+// -----------------------------=[ the utils ]=----------------------------- //
+
 // @brief remove leading and trailing whitespace chars from string
-std::string& strip(std::string& str)
+std::string& Utils::strip(std::string& str)
 {
   if (str.length() == 0)
     return str;
@@ -40,7 +62,7 @@ std::string& strip(std::string& str)
   return str;
 }
 
-void dbgPrint(const std::string& prefix, const std::string& msg)
+void Utils::dbgPrint(const std::string& prefix, const std::string& msg)
 {
   if (DEBUG)
     std::cout << "\e[33m[DBG <" << prefix << ">] " << msg << "\e[0m\n";
@@ -51,7 +73,7 @@ void dbgPrint(const std::string& prefix, const std::string& msg)
 //  1. write isPosFloatStr which detects a general positive float string
 //  2. use that func in `isValidInputVal` or something like that limiting the
 //  float strin to 0 <= x <= 1000
-bool isPosFloatStr(const std::string& str)
+bool Utils::isPosFloatStr(const std::string& str)
 {
   bool dp = false;
 
@@ -93,7 +115,7 @@ bool isPosFloatStr(const std::string& str)
 }
 
 // checks if a given value is a valid float str 0 < val < 1000
-bool isValidValue(const std::string& str)
+bool Utils::isValidValue(const std::string& str)
 {
   if (!isPosFloatStr(str))
     return false;

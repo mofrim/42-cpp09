@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 13:06:35 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/03 21:07:31 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/03 21:22:48 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,8 @@ void CSVParser_test_header3()
     print_test_result(KO, "correct file with space caused exception");
     assert(false);
   }
-  std::cout << "strip(head[0]): '" << strip(head[0]) << "'" << std::endl;
-  std::cout << "strip(head[1]): '" << strip(head[1]) << "'" << std::endl;
+  std::cout << "strip(head[0]): '" << Utils::strip(head[0]) << "'" << std::endl;
+  std::cout << "strip(head[1]): '" << Utils::strip(head[1]) << "'" << std::endl;
   assert(head[0] == "date");
   assert(head[1] == "exchange_rate");
   print_test_result(OK, "correct file with space caused no exception");

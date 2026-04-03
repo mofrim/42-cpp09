@@ -22,7 +22,7 @@ int _test_isValidValue()
   int ret = 0;
 
   std::string fstr("1.0");
-  if (!isValidValue(fstr)) {
+  if (!Utils::isValidValue(fstr)) {
     print_test_result(KO, fstr + " is valid");
     ret = -1;
   }
@@ -30,7 +30,7 @@ int _test_isValidValue()
     print_test_result(OK, fstr + " is valid");
 
   fstr = "1000.0";
-  if (!isValidValue(fstr)) {
+  if (!Utils::isValidValue(fstr)) {
     print_test_result(KO, fstr + " is valid");
     ret = -1;
   }
@@ -38,7 +38,7 @@ int _test_isValidValue()
     print_test_result(OK, fstr + " is valid");
 
   fstr = "1000.1";
-  if (isValidValue(fstr)) {
+  if (Utils::isValidValue(fstr)) {
     print_test_result(KO, fstr + " is not valid");
     ret = -1;
   }
@@ -46,7 +46,7 @@ int _test_isValidValue()
     print_test_result(OK, fstr + " is not valid");
 
   fstr = "1000.0000000001";
-  if (isValidValue(fstr)) {
+  if (Utils::isValidValue(fstr)) {
     print_test_result(KO, fstr + " is not valid");
     ret = -1;
   }
@@ -54,7 +54,7 @@ int _test_isValidValue()
     print_test_result(OK, fstr + " is not valid");
 
   fstr = "-0.00001";
-  if (isValidValue(fstr)) {
+  if (Utils::isValidValue(fstr)) {
     print_test_result(KO, fstr + " is not valid");
     ret = -1;
   }
@@ -62,7 +62,7 @@ int _test_isValidValue()
     print_test_result(OK, fstr + " is not valid");
 
   fstr = "0.00001";
-  if (!isValidValue(fstr)) {
+  if (!Utils::isValidValue(fstr)) {
     print_test_result(KO, fstr + " is valid");
     ret = -1;
   }
@@ -75,7 +75,7 @@ int _test_isValidValue()
 void test_isValidValue()
 {
   int ret = 0;
-  print_test_section_header("isValidValue");
+  print_test_section_header("Utils::isValidValue");
   try {
     ret = _test_isValidValue();
   } catch (const std::exception& e) {
@@ -86,6 +86,6 @@ void test_isValidValue()
   if (ret == -1) {
     print_test_result(false, "Test \"test_isValidValue\" failed with -1");
   }
-  print_test_section_header("isValidValue");
+  print_test_section_header("Utils::isValidValue");
   print_test_result(true, "Test \"test_isValidValue\" succeeded =)");
 }

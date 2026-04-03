@@ -24,7 +24,7 @@ int _test_isPosFloatStr()
   int ret = 0;
 
   std::string fstr("1.0");
-  if (!isPosFloatStr(fstr)) {
+  if (!Utils::isPosFloatStr(fstr)) {
     std::cout << "fstr = " << fstr << " failed" << std::endl;
     ret = -1;
   }
@@ -32,7 +32,7 @@ int _test_isPosFloatStr()
     print_test_result(OK, fstr + " indeed is a valid floatstr");
 
   fstr = "asdfsd";
-  if (isPosFloatStr(fstr)) {
+  if (Utils::isPosFloatStr(fstr)) {
     std::cout << "fstr = " << fstr << " failed. shouldn't be valid float!"
               << std::endl;
     ret = -1;
@@ -55,7 +55,7 @@ int _test_isPosFloatStr()
       "12897389127398172937129371927391273917238971238979"
       "123781293712937912739127391721287391287389712389172938712937912739712937"
       "12897389127398172937129371927391273917238971238979";
-  if (isPosFloatStr(fstr)) {
+  if (Utils::isPosFloatStr(fstr)) {
     print_test_result(KO, fstr + " is too large a float");
     ret = -1;
   }
@@ -63,7 +63,7 @@ int _test_isPosFloatStr()
     print_test_result(OK, fstr + " is no valid float");
 
   fstr = "00000012";
-  if (isPosFloatStr(fstr)) {
+  if (Utils::isPosFloatStr(fstr)) {
     print_test_result(KO, fstr + " is not valid");
     ret = -1;
   }
@@ -71,7 +71,7 @@ int _test_isPosFloatStr()
     print_test_result(OK, fstr + " indeed is invalid");
 
   fstr = "15.123712897312737127391279739128739712937912";
-  if (!isPosFloatStr(fstr)) {
+  if (!Utils::isPosFloatStr(fstr)) {
     print_test_result(KO, fstr + " is valid");
     ret = -1;
   }
@@ -79,7 +79,7 @@ int _test_isPosFloatStr()
     print_test_result(OK, fstr + " indeed is valid");
 
   fstr = "-15.123712897312737127391279739128739712937912";
-  if (isPosFloatStr(fstr)) {
+  if (Utils::isPosFloatStr(fstr)) {
     print_test_result(KO, fstr + " is not positive");
     ret = -1;
   }
@@ -87,7 +87,7 @@ int _test_isPosFloatStr()
     print_test_result(OK, fstr + " is not positive");
 
   fstr = "1000.0001";
-  if (!isPosFloatStr(fstr)) {
+  if (!Utils::isPosFloatStr(fstr)) {
     print_test_result(KO, fstr + " is indeed a valid float str");
     ret = -1;
   }
@@ -95,7 +95,7 @@ int _test_isPosFloatStr()
     print_test_result(OK, fstr + " is okay!");
 
   fstr = "-1";
-  if (isPosFloatStr(fstr)) {
+  if (Utils::isPosFloatStr(fstr)) {
     print_test_result(KO, fstr + " is negative");
     ret = -1;
   }
@@ -103,7 +103,7 @@ int _test_isPosFloatStr()
     print_test_result(OK, fstr + " is okay!");
 
   fstr = "42";
-  if (!isPosFloatStr(fstr)) {
+  if (!Utils::isPosFloatStr(fstr)) {
     print_test_result(KO, fstr + " is integer but valid");
     ret = -1;
   }
@@ -111,7 +111,7 @@ int _test_isPosFloatStr()
     print_test_result(OK, fstr + " is okay!");
 
   fstr = "";
-  if (isPosFloatStr(fstr)) {
+  if (Utils::isPosFloatStr(fstr)) {
     print_test_result(KO, fstr + " is empty string");
     ret = -1;
   }
@@ -124,7 +124,7 @@ int _test_isPosFloatStr()
 void test_isPosFloatStr()
 {
   int ret = 0;
-  print_test_section_header("isPosFloatStr");
+  print_test_section_header("Utils::isPosFloatStr");
   try {
     ret = _test_isPosFloatStr();
   } catch (const std::exception& e) {

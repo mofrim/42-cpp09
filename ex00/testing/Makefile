@@ -25,8 +25,8 @@ PROJ_OBJDIR	= ../obj
 INC 			= ../inc
 
 # The files..
-PROJ_SRCS = BitcoinExchange.cpp  CSVParser.cpp  CSVTable.cpp  Date.cpp  InFile.cpp    utils.cpp
-PROJ_HDRS = BitcoinExchange.hpp  constants.hpp  CSVParser.hpp  CSVTable.hpp  Date.hpp  InFile.hpp  utils.hpp
+PROJ_SRCS = BitcoinExchange.cpp  CSVParser.cpp  CSVTable.cpp  Date.cpp  InFile.cpp    Utils.cpp
+PROJ_HDRS = BitcoinExchange.hpp  constants.hpp  CSVParser.hpp  CSVTable.hpp  Date.hpp  InFile.hpp  Utils.hpp
 
 TEST_SRCS			= test_main.cpp \
 								test_utils.cpp \

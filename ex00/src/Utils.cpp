@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 16:40:02 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/03 21:20:29 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 00:38:34 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ bool Utils::isPosFloatStr(const std::string& str)
 
   // only numbers like 0.[digits] are valid. not something like 0123.[digits] or
   // 000000123.
-  if (str[0] == '0' &&
+  if (str[0] == '0' && str.length() != 1 &&
       (str.find('.') == std::string::npos ||
           (str.length() > 2 && str[1] != '.')))
   {

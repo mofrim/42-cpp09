@@ -6,11 +6,12 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 15:33:47 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/30 22:35:53 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/03 21:03:36 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "CSVParser.hpp"
+#include "utils.hpp"
 
 #include <cstdlib>
 #include <iostream>
@@ -61,6 +62,9 @@ std::map<int, std::string> CSVParser::parseHeader(InFile& file, char sep)
   return header;
 }
 
+// so.... atm, this would be the correct parsing function for the db-file bc it
+// uses isPosFloatStr(). for the input-files we would need to use
+// isValidValue() for checking correctness of values.
 std::pair<Date, float> CSVParser::parseRow(const std::string& r, char sep)
 {
   int                         i = 0;
@@ -78,8 +82,10 @@ std::pair<Date, float> CSVParser::parseRow(const std::string& r, char sep)
   std::string datestr(r.begin(), sep_pos);
   if (!Date::validateDateStr(datestr))
     throw RowException("invalid date");
-  float f = atof(std::string(sep_pos + 1, r.end()).c_str());
-  return std::pair<Date, float>(Date(datestr), f);
+  std::string floatstr = std::string(sep_pos + 1, r.end()).c_str();
+  if (!isPosFloatStr(floatstr))
+    throw RowException("invalid value");
+  return std::pair<Date, float>(Date(datestr), atof(floatstr.c_str()));
 }
 
 CSVParser::HeaderException::HeaderException(const std::string& msg):

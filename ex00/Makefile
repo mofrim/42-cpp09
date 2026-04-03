@@ -6,7 +6,7 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/04/03 21:27:11 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/04/03 21:34:15 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,8 +27,10 @@ INCDIR = ./inc
 
 CFLAGS	= -Wall -Werror -Wextra -std=c++98 -I$(INCDIR)
 
-# obj/Date.o: Date.cpp
-# 	$(CPP) -c $< -o $@
+# if command line var 'DBG=yes' is set activate debug options
+ifeq ($(DBG),yes)
+	CFLAGS	+= -g -DDEBUG=1
+endif
 
 all: $(NAME)
 
@@ -41,6 +43,12 @@ $(OBJDIR)/%.o: %.cpp $(HDRS) | $(OBJDIR)
 
 $(NAME): $(OBJS) $(MAIN)
 	$(CPP) $(CFLAGS) -o $@ $^
+
+debug: fclean
+	make DBG=yes
+
+debug-run: debug
+	./$(NAME) input.txt
 
 clean:
 	rm -rf $(OBJDIR)
@@ -81,4 +89,5 @@ tests-clean:
 # 	$(CPP) $(CFLAGS) -I. -o btc_tests $^
 # 	./btc_tests
 
-.PHONY: all clean fclean re bear run valgrind _test tests
+.PHONY: all clean fclean re bear run valgrind tests tests-run tests-clean \
+	debug debug-run

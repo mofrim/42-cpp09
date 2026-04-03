@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:55 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/30 17:45:11 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/03 21:28:56 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,8 @@ bool BitcoinExchange::_parseDB()
     try {
       row = CSVParser::parseRow(line);
     } catch (const CSVParser::RowException& e) {
+      std::cout << "caught exception while parsing DB: " << e.what()
+                << std::endl;
       return false;
     }
     _db.addRow(row.first, row.second);

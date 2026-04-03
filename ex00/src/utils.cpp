@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 16:40:02 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/02 07:44:26 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/03 15:52:59 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <iostream>
+#include <limits>
 
 // @brief remove leading and trailing whitespace chars from string
 std::string& strip(std::string& str)
@@ -81,12 +82,23 @@ bool isPosFloatStr(const std::string& str)
   }
 
   double d = strtod(str.c_str(), NULL);
-  if (((d == HUGE_VAL || d == -HUGE_VAL) && errno == ERANGE) || d > 1000.0 ||
-      d < 0)
+  if (((d == HUGE_VAL || d == -HUGE_VAL) && errno == ERANGE) ||
+      d > std::numeric_limits<float>::max() || d < 0)
   {
-    dbgPrint("isPosFloatStr", "number to large negative: " + str);
+    dbgPrint("isPosFloatStr", "number to large or negative: " + str);
     return false;
   }
 
+  return true;
+}
+
+// checks if a given value is a valid float str 0 < val < 1000
+bool isValidValue(const std::string& str)
+{
+  if (!isPosFloatStr(str))
+    return false;
+  double d = strtod(str.c_str(), NULL);
+  if (1000 < d || d < 0)
+    return false;
   return true;
 }

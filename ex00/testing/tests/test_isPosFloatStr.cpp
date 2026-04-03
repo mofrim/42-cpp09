@@ -23,8 +23,6 @@ int _test_isPosFloatStr()
   print_test_topic("test_isPosFloatStr", "moep");
   int ret = 0;
 
-  std::cout << "float max: " << std::numeric_limits<float>::max() << std::endl;
-
   std::string fstr("1.0");
   if (!isPosFloatStr(fstr)) {
     std::cout << "fstr = " << fstr << " failed" << std::endl;
@@ -89,12 +87,36 @@ int _test_isPosFloatStr()
     print_test_result(OK, fstr + " is not positive");
 
   fstr = "1000.0001";
-  if (isPosFloatStr(fstr)) {
-    print_test_result(KO, fstr + " is too big");
+  if (!isPosFloatStr(fstr)) {
+    print_test_result(KO, fstr + " is indeed a valid float str");
     ret = -1;
   }
   else
-    print_test_result(OK, fstr + " is too big");
+    print_test_result(OK, fstr + " is okay!");
+
+  fstr = "-1";
+  if (isPosFloatStr(fstr)) {
+    print_test_result(KO, fstr + " is negative");
+    ret = -1;
+  }
+  else
+    print_test_result(OK, fstr + " is okay!");
+
+  fstr = "42";
+  if (!isPosFloatStr(fstr)) {
+    print_test_result(KO, fstr + " is integer but valid");
+    ret = -1;
+  }
+  else
+    print_test_result(OK, fstr + " is okay!");
+
+  fstr = "";
+  if (isPosFloatStr(fstr)) {
+    print_test_result(KO, fstr + " is empty string");
+    ret = -1;
+  }
+  else
+    print_test_result(OK, fstr + " is okay!");
 
   return ret;
 }

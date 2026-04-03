@@ -6,11 +6,9 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/04/03 21:24:34 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/04/03 21:27:11 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
-
-# Simple skeleton Makefile
 
 NAME 		= btc
 

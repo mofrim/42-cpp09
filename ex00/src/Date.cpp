@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 11:49:07 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 13:07:51 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 13:32:35 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -199,8 +199,8 @@ bool Date::_valiDateSemantics(std::map<std::string, std::string>& dateFields)
     return false;
 
   if (month == 2) {
-    if (Date::is_leap(year) && day > 29)
-      return false;
+    if (Date::is_leap(year))
+      return 1 <= day && day <= 29;
     if (!Date::is_leap(year) && day > 28)
       return false;
   }

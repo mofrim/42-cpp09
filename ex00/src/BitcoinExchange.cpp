@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:55 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 12:16:05 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 13:01:31 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,9 +112,7 @@ bool BitcoinExchange::processData(InFile& dataFile)
   } catch (const CSVParser::HeaderException& e) {
     return KO;
   }
-  if (DEBUG)
-    std::cout << "header[0]: " << header[0] << ", header[1]: " << header[1]
-              << std::endl;
+
   std::string line;
   while (!std::getline(dataFile.getFile(), line).eof())
     _processLine(line);
@@ -133,4 +131,17 @@ void BitcoinExchange::_processLine(const std::string& line)
   }
   std::cout << "first: " << row.first << " | second: " << row.second
             << std::endl;
+
+  float conversionRate = _getRateFromDB(row.first);
+  std::cout << "conversionRate: " << conversionRate << std::endl;
+}
+
+// NEXT:
+float BitcoinExchange::_getRateFromDB(const Date& d)
+{
+  if (_db.find(d) == _db.end()) {
+    return _db.getClosestVal(d);
+  }
+
+  return _db.getVal(d);
 }

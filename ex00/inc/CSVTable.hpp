@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:33:36 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/30 17:07:10 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 12:48:05 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,12 +38,15 @@ class CSVTable {
     std::pair<Date, float>     getRow(const std::string& datestr);
     float                      getVal(const Date& date);
     float                      getVal(const std::string& datestr);
+    float                      getClosestVal(const Date& date);
     std::map<int, std::string> getHeader();
 
     void setHeader(const std::string& col0, const std::string& col1);
     void setHeader(std::map<int, std::string>);
 
-    void print();
+    void                            print();
+    std::map<Date, float>::iterator find(const Date& d);
+    std::map<Date, float>::iterator end();
 
     class RowNotFoundException: public std::runtime_error {
       public:

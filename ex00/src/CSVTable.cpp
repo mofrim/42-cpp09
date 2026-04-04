@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 11:43:11 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/30 17:10:02 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 13:00:46 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,17 @@ float CSVTable::getVal(const std::string& datestr)
       "count not find row with date " + date.getDateStr());
 }
 
+float CSVTable::getClosestVal(const Date& date)
+{
+  std::map<Date, float>::iterator it = _rows.begin();
+  if (!(it->first <= date))
+    return it->second;
+  while (it != _rows.end() && it->first <= date) {
+    it++;
+  }
+  return (--it)->second;
+}
+
 std::map<int, std::string> CSVTable::getHeader()
 {
   return _header;
@@ -109,6 +120,16 @@ void CSVTable::print()
     std::cout << it->first << _sep << it->second << std::endl;
     it++;
   }
+}
+
+std::map<Date, float>::iterator CSVTable::find(const Date& d)
+{
+  return _rows.find(d);
+}
+
+std::map<Date, float>::iterator CSVTable::end()
+{
+  return _rows.end();
 }
 
 CSVTable::RowNotFoundException::RowNotFoundException(const std::string& msg):

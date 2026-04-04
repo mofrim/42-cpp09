@@ -5,8 +5,7 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/19 13:01:55 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 13:12:57 by fmaurer          ###   ########.fr       */
+/*   Created: 2026/03/19 13:01:55 by fmaurer           #+#    #+#             */ /*   Updated: 2026/04/04 13:12:57 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +14,7 @@
 #include "constants.hpp"
 
 #include <cstdlib>
+#include <iomanip>
 #include <iostream>
 #include <string>
 
@@ -136,6 +136,6 @@ void BitcoinExchange::_processLine(const std::string& line)
   }
   else
     conversionRate = _db.getVal(row.first);
-  std::cout << row.first << " | " << row.second << " => "
+  std::cout << row.first << " | " << std::setw(5) << row.second << " => "
             << row.second * conversionRate << std::endl;
 }

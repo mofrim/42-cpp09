@@ -60,7 +60,7 @@ $(PROJ_OBJDIR):
 # this is because the `%.o` and matched against all .c-files in the current dir.
 # !! Attention: Any misspelled filename in HDRS or SRCS will lead to `make` not
 # functioning without any meaningful error msg !!
-$(OBJDIR)/%.o: %.cpp $(HDRS) | $(OBJDIR)
+$(OBJDIR)/%.o: %.cpp $(TEST_HDRS) | $(OBJDIR)
 	$(CPP) $(IFLAGS) $(CFLAGS) -c $< -o $@
 
 # TODO: understand why order-only preereq is not obeyed here! Must have

@@ -5,11 +5,12 @@ obj/
 .cache
 core
 compile_commands.json
+run_tests
 
 # ex00
-/ex00/**/run_tests
-/ex00/**/btc
-/ex00/**/btc_tests
+/ex00/btc
 /ex00/**/data.csv
 /ex00/**/input.txt
 
+# ex00
+/ex01/RPN

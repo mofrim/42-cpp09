@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 16:40:02 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 00:38:34 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 13:54:11 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,15 @@ std::string& Utils::strip(std::string& str)
 
   // yep. and again, the range-ctor is excluding the end. this is not what we
   // want, so we need to increment.
-  str = std::string(it0, ++it1);
+  //
+  // NOTE: this can fail with std::length_error exception when the string, we
+  // are trying to create here is longer than std::string::max_size(). this is
+  // why we wrap it.
+  try {
+    str = std::string(it0, ++it1);
+  } catch (const std::length_error& e) {
+    std::cout << "std::length_error: " << e.what() << std::endl;
+  }
   return str;
 }
 

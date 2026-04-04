@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:14 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 10:48:23 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 10:55:58 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "BitcoinExchange.hpp"
@@ -42,7 +42,10 @@ int main(int ac, char **av)
 
   BitcoinExchange btc(dbFile);
 
-  if (!btc.init())
+  if (btc.init() == -1)
+    return 1;
+
+  if (btc.processData(dataFile) == -1)
     return 1;
 
   return 0;

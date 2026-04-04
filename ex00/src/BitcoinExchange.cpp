@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:55 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 09:18:57 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 10:55:23 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,18 +43,18 @@ BitcoinExchange::BitcoinExchange(InFile& dbFile):
   _dbFile(dbFile), _db(), _readyToProcessInput(false)
 {}
 
-bool BitcoinExchange::init()
+int BitcoinExchange::init()
 {
   if (!_dbFile.good()) {
-    std::cout << "Error: could not open database file!" << std::endl;
-    return false;
+    std::cout << "Error: could not read from db-file!" << std::endl;
+    return -1;
   }
   if (!_parseDB()) {
     std::cout << "Error: parsing database file failed!" << std::endl;
-    return false;
+    return -1;
   }
   _readyToProcessInput = true;
-  return true;
+  return 0;
 }
 
 void BitcoinExchange::_printFile(InFile& file)
@@ -98,4 +98,10 @@ bool BitcoinExchange::_parseDB()
   if (DEBUG)
     _db.print();
   return true;
+}
+
+int BitcoinExchange::processData(InFile& dataFile)
+{
+  if (!dataFile.good() || !_readyToProcessInput)
+    return -1;
 }

@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:27 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/01 18:41:27 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 10:56:16 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ class BitcoinExchange {
     ~BitcoinExchange();
     BitcoinExchange(InFile& dbFile);
 
-    bool init();
+    int  init();
     void printValues() const;
+    int  processData(InFile& dataFile);
 };

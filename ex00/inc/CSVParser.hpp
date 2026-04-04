@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 15:32:06 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 11:11:50 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 12:13:16 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,10 @@ class CSVParser {
     // @throws RowException if something goes wrong
     static std::pair<Date, float> parseRow(
         const std::string& r, char sep = ',');
+
+    // specialised row parsing func for parsing btc input files
+    static std::pair<Date, float> parseDataRow(
+        const std::string& r, char sep = '|');
 
     class HeaderException: public std::runtime_error {
       public:

@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 15:33:47 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 10:25:52 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 12:24:04 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,6 @@ CSVParser::~CSVParser()
 
 // ------------------------------=[ OCF end ]=------------------------------ //
 
-// TODO: implement _verifyHeader which scans the header for the seperator and
-// complains if it finds more than one sep.
 std::map<int, std::string> CSVParser::parseHeader(InFile& file, char sep)
 {
   std::string head;
@@ -59,6 +57,8 @@ std::map<int, std::string> CSVParser::parseHeader(InFile& file, char sep)
   if (std::getline(file.getFile(), header[1]).bad())
     throw HeaderException("failed getting header");
 
+  Utils::strip(header[0]);
+  Utils::strip(header[1]);
   return header;
 }
 
@@ -76,26 +76,47 @@ std::pair<Date, float> CSVParser::parseRow(const std::string& r, char sep)
       sep_pos = it;
     }
   if (i != 1)
-    throw RowException(
-        "exactly 2 columns devided by 1 separator required in row '" + r + "'");
+    throw RowException("bad input => " + r);
 
   std::string datestr(r.begin(), sep_pos);
+  Utils::strip(datestr);
   if (!Date::validateDateStr(datestr))
-    throw RowException("invalid date in row '" + r + "'");
+    throw RowException("invalid date => " + datestr);
 
   std::string floatstr = std::string(sep_pos + 1, r.end()).c_str();
+  Utils::strip(floatstr);
   if (!Utils::isPosFloatStr(floatstr)) {
     Utils::dbgPrint("parseRow", floatstr + " isn't pos float str");
+    if (strtod(floatstr.c_str(), NULL) < 0)
+      throw RowException("not a positive number");
     throw RowException("invalid value in row '" + r + "'");
   }
 
   return std::pair<Date, float>(Date(datestr), atof(floatstr.c_str()));
 }
 
+// this one finally is for parsing rows from the input data files. a bit more
+// specialised than parseRow.
+std::pair<Date, float> CSVParser::parseDataRow(const std::string& r, char sep)
+{
+  std::pair<Date, float> row;
+
+  try {
+    row = parseRow(r, sep);
+  } catch (const RowException& e) {
+    throw;
+  }
+
+  if (0 > row.second || row.second > 1000.0)
+    throw RowException("too large a number");
+
+  return row;
+}
+
 CSVParser::HeaderException::HeaderException(const std::string& msg):
-  std::runtime_error("CSVParser::HeaderException: " + msg)
+  std::runtime_error("Error: " + msg)
 {}
 
 CSVParser::RowException::RowException(const std::string& msg):
-  std::runtime_error("CSVParser::RowException: " + msg)
+  std::runtime_error("Error: " + msg)
 {}

@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 08:58:04 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/23 12:52:10 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 10:42:40 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ class InFile {
 
     const std::string& getFname() const;
     std::fstream&      getFile();
+    bool               setFile(const std::string& fname);
 
     bool good() const;
 };

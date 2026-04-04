@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 15:33:47 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/03 21:34:49 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 10:25:52 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,16 +77,16 @@ std::pair<Date, float> CSVParser::parseRow(const std::string& r, char sep)
     }
   if (i != 1)
     throw RowException(
-        "exactly 2 columns devided by 1 separator required in row");
+        "exactly 2 columns devided by 1 separator required in row '" + r + "'");
 
   std::string datestr(r.begin(), sep_pos);
   if (!Date::validateDateStr(datestr))
-    throw RowException("invalid date");
+    throw RowException("invalid date in row '" + r + "'");
 
   std::string floatstr = std::string(sep_pos + 1, r.end()).c_str();
   if (!Utils::isPosFloatStr(floatstr)) {
     Utils::dbgPrint("parseRow", floatstr + " isn't pos float str");
-    throw RowException("invalid value");
+    throw RowException("invalid value in row '" + r + "'");
   }
 
   return std::pair<Date, float>(Date(datestr), atof(floatstr.c_str()));

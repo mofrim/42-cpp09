@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 09:23:19 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/23 13:06:45 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 10:42:57 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ InFile& InFile::operator=(const InFile& o)
 InFile::~InFile()
 {}
 
-// --------------------=[ the only constructor exposed ]=-------------------- //
+// -----------------------------=[ extra ctor ]=----------------------------- //
 
 InFile::InFile(const char *fname): _fname(fname), _file(fname, std::fstream::in)
 {}
@@ -49,6 +49,14 @@ const std::string& InFile::getFname() const
 std::fstream& InFile::getFile()
 {
   return _file;
+}
+
+bool InFile::setFile(const std::string& fname)
+{
+  _file.close();
+  _fname = fname;
+  _file.open(fname.c_str(), std::fstream::in);
+  return _file.good();
 }
 
 // when EOF is reached this is not not good == not bad.

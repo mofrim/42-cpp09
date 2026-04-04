@@ -6,27 +6,32 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:14 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/30 16:28:47 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 10:48:23 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "BitcoinExchange.hpp"
 #include "InFile.hpp"
 
+#include <cstring>
 #include <iostream>
 
 int main(int ac, char **av)
 {
 
-  if (ac != 2) {
+  if (ac == 1) {
     std::cout << "Error: could not open file." << std::endl;
     return 1;
   }
 
-  InFile dbFile("data.csv");
-  if (!dbFile.good()) {
-    std::cout << "Error: could not open db-file './data.csv'." << std::endl;
-    return 1;
+  InFile dbFile;
+
+  if (ac == 4 && !strcmp(av[2], "-d")) {
+    dbFile.setFile(av[3]);
+    if (!dbFile.good()) {
+      std::cout << "Error: could not open db-file '" << av[3] << "'!"
+                << std::endl;
+      return 1;
+    }
   }
 
   InFile dataFile(av[1]);

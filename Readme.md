@@ -1,4 +1,6 @@
-# cpp09 - BitcoinExchange
+# fmaurer's Cpp09
+
+## ex00 - BitCoinExchange
 
 Usage: `./btc input.txt` or with specifying a different DB-file: `./btc
 input.txt -d dbfile.csv`
@@ -9,9 +11,22 @@ input.txt -d dbfile.csv`
 cat /dev/random | head -c 10000000 > moep.dat && ./btc moep.dat
 ```
 
-## TODOs
+### TODOs
 
 - [ ] refactor:
   - remove unnecessary / obsolete / bloated stuff
   - fix / shape overall code-logic
 - [ ] final tests / provide more tests
+
+### Milestones
+
+- [x] v0.1: InFile class
+- [x] v0.2: Date class
+- [x] v0.3: CSVParser
+- [x] v0.4: BitCoinExchange
+- [x] v1.0: full running version
+- > v1.0: bugfixes, refactoring
+
+## ex01 - Reverse Polish Notation
+
+

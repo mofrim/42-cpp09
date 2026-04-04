@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 15:32:06 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/03/30 17:42:25 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 11:11:50 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ class CSVParser {
     // @throws HeaderException if something goes wrong
     static std::map<int, std::string> parseHeader(InFile& file, char sep = ',');
 
-    // @throws HeaderException if something goes wrong
+    // @throws RowException if something goes wrong
     static std::pair<Date, float> parseRow(
         const std::string& r, char sep = ',');
 

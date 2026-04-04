@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:14 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 11:04:10 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 11:09:31 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "BitcoinExchange.hpp"
@@ -27,13 +27,15 @@ int main(int ac, char **av)
 
   InFile dbFile;
 
-  if (ac == 4 && !strcmp(av[2], "-d")) {
+  if (ac == 4 && !strcmp(av[2], "-d"))
     dbFile.setFile(av[3]);
-    if (!dbFile.good()) {
-      std::cout << "Error: could not open db-file '" << av[3] << "'!"
-                << std::endl;
-      return EXIT_FAILURE;
-    }
+  else
+    dbFile.setFile("data.csv");
+
+  if (!dbFile.good()) {
+    std::cout << "Error: could not open db-file '" << av[3] << "'!"
+              << std::endl;
+    return EXIT_FAILURE;
   }
 
   InFile dataFile(av[1]);

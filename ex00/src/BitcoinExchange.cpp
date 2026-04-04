@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:55 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 13:01:31 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 13:12:57 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,19 +129,13 @@ void BitcoinExchange::_processLine(const std::string& line)
     std::cout << e.what() << std::endl;
     return;
   }
-  std::cout << "first: " << row.first << " | second: " << row.second
-            << std::endl;
 
-  float conversionRate = _getRateFromDB(row.first);
-  std::cout << "conversionRate: " << conversionRate << std::endl;
-}
-
-// NEXT:
-float BitcoinExchange::_getRateFromDB(const Date& d)
-{
-  if (_db.find(d) == _db.end()) {
-    return _db.getClosestVal(d);
+  float conversionRate;
+  if (_db.find(row.first) == _db.end()) {
+    conversionRate = _db.getClosestVal(row.first);
   }
-
-  return _db.getVal(d);
+  else
+    conversionRate = _db.getVal(row.first);
+  std::cout << row.first << " | " << row.second << " => "
+            << row.second * conversionRate << std::endl;
 }

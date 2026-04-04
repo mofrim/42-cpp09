@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:55 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 10:55:23 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 11:03:53 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "CSVParser.hpp"
 #include "constants.hpp"
 
+#include <cstdlib>
 #include <iostream>
 #include <string>
 
@@ -43,18 +44,18 @@ BitcoinExchange::BitcoinExchange(InFile& dbFile):
   _dbFile(dbFile), _db(), _readyToProcessInput(false)
 {}
 
-int BitcoinExchange::init()
+bool BitcoinExchange::init()
 {
   if (!_dbFile.good()) {
     std::cout << "Error: could not read from db-file!" << std::endl;
-    return -1;
+    return KO;
   }
   if (!_parseDB()) {
     std::cout << "Error: parsing database file failed!" << std::endl;
-    return -1;
+    return KO;
   }
   _readyToProcessInput = true;
-  return 0;
+  return OK;
 }
 
 void BitcoinExchange::_printFile(InFile& file)
@@ -77,7 +78,7 @@ bool BitcoinExchange::_parseDB()
   } catch (const CSVParser::HeaderException& e) {
     std::cout << "Caught exception while parsing DB-File header:\n"
               << e.what() << std::endl;
-    return false;
+    return KO;
   }
 
   std::string line;
@@ -90,18 +91,19 @@ bool BitcoinExchange::_parseDB()
       std::cout << "Caught exception while parsing DB in line " << line_cnt
                 << ":\n"
                 << e.what() << std::endl;
-      return false;
+      return KO;
     }
     _db.addRow(row.first, row.second);
     line_cnt++;
   }
   if (DEBUG)
     _db.print();
-  return true;
+  return OK;
 }
 
-int BitcoinExchange::processData(InFile& dataFile)
+bool BitcoinExchange::processData(InFile& dataFile)
 {
   if (!dataFile.good() || !_readyToProcessInput)
-    return -1;
+    return KO;
+  return OK;
 }

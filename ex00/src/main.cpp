@@ -6,12 +6,14 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:14 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 10:55:58 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 11:04:10 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "BitcoinExchange.hpp"
 #include "InFile.hpp"
+#include "constants.hpp"
 
+#include <cstdlib>
 #include <cstring>
 #include <iostream>
 
@@ -20,7 +22,7 @@ int main(int ac, char **av)
 
   if (ac == 1) {
     std::cout << "Error: could not open file." << std::endl;
-    return 1;
+    return EXIT_FAILURE;
   }
 
   InFile dbFile;
@@ -30,23 +32,23 @@ int main(int ac, char **av)
     if (!dbFile.good()) {
       std::cout << "Error: could not open db-file '" << av[3] << "'!"
                 << std::endl;
-      return 1;
+      return EXIT_FAILURE;
     }
   }
 
   InFile dataFile(av[1]);
   if (!dataFile.good()) {
     std::cout << "Error: could not open file." << std::endl;
-    return 1;
+    return EXIT_FAILURE;
   }
 
   BitcoinExchange btc(dbFile);
 
-  if (btc.init() == -1)
-    return 1;
+  if (btc.init() == KO)
+    return EXIT_FAILURE;
 
-  if (btc.processData(dataFile) == -1)
-    return 1;
+  if (btc.processData(dataFile) == KO)
+    return EXIT_FAILURE;
 
-  return 0;
+  return EXIT_SUCCESS;
 }

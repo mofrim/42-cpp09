@@ -77,6 +77,14 @@ int _test_isValidValue()
   else
     print_test_result(OK, fstr + " is invalid");
 
+  fstr = "0.000.01";
+  if (Utils::isValidValue(fstr)) {
+    print_test_result(KO, fstr + " is invalid");
+    ret = -1;
+  }
+  else
+    print_test_result(OK, fstr + " is invalid");
+
   return ret;
 }
 

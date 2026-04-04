@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 18:41:17 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/02 07:49:50 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 09:00:31 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,5 +16,10 @@
 #define DEBUG 0
 #endif
 
+#ifndef OK
 #define OK true
+#endif
+
+#ifndef KO
 #define KO false
+#endif

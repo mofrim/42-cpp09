@@ -43,14 +43,25 @@ if [ $? -ne 0 ]; then
 	echo "error writing to test_main.cpp"
 	exit 1
 fi
-echo "#include \"test_utils.hpp\"" >> $TEST_MAIN
-echo "int main()" >> $TEST_MAIN
-echo "{" >> $TEST_MAIN
+cat <<EOF >> $TEST_MAIN
+#include "test_utils.hpp"
+#include "test_hdr.hpp"
+int main()
+{
+EOF
 for func in ${tf_fun_arr[@]}; do
-	echo -e "\t$func();" >> $TEST_MAIN
-	echo -e "\tnl();" >> $TEST_MAIN
-done
-echo "}" >> $TEST_MAIN
+	echo -e "  $func();" >> $TEST_MAIN
+	echo -e "  nl();" >> $TEST_MAIN
+done 
+cat <<EOF >> $TEST_MAIN
+  print_final_result();
+  if (g_GlobalResult == OK)
+    print_test_result(OK, "All tests passed 8)");
+  else
+    print_test_result(KO, "At least one test failed :/");
+  return 0;
+}
+EOF
 
 # populating tests.hpp:
 

@@ -131,10 +131,14 @@ void test_isPosFloatStr()
     print_test_result(KO,
         "Test \"test_isPosFloatStr\" failed with following exception:\n" +
             std::string(e.what()));
+    g_GlobalResult = KO;
+    return;
   }
   if (ret == -1) {
     print_test_result(KO, "Test \"test_isPosFloatStr\" failed :(");
+    g_GlobalResult = KO;
     return;
   }
+  print_test_section_header("Utils::isPosFloatStr");
   print_test_result(OK, "Test \"test_isPosFloatStr\" succeeded =)");
 }

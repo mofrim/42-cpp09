@@ -6,11 +6,22 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 16:00:31 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/03 21:09:30 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 09:02:52 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
+
+#ifndef OK
+#define OK true
+#endif
+
+#ifndef KO
+#define KO false
+#endif
+
+// global result marker
+static bool g_GlobalResult = OK;
 
 #include <cassert>
 #include <iostream>

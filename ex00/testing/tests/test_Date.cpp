@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/13 13:06:35 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/01 17:09:36 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 08:58:13 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,9 +68,13 @@ void test_Date()
     print_test_result(false,
         "Test \"test_Date\" failed with following exception:\n" +
             std::string(e.what()));
+    g_GlobalResult = KO;
+    return;
   }
   if (ret == -1) {
     print_test_result(false, "Test \"test_Date\" failed with -1");
+    g_GlobalResult = KO;
+    return;
   }
   print_test_section_header("Date");
   print_test_result(true, "all tests in \"test_Date.cpp\" succeeded =)");

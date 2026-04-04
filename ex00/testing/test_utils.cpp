@@ -28,6 +28,11 @@ void print_test_section_header(const std::string& title)
             << std::endl;
 }
 
+void print_final_result()
+{
+  std::cout << "\e[36m========[ FINAL RESULT ]========" << "\e[0m" << std::endl;
+}
+
 void print_test_topic(const std::string& sec, const std::string& what)
 {
   std::cout << "\e[34m------=[\e[33m " << sec << "\e[34m " << what

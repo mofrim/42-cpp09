@@ -6,12 +6,13 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:55 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/03 21:28:56 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/04 09:18:57 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "BitcoinExchange.hpp"
 #include "CSVParser.hpp"
+#include "constants.hpp"
 
 #include <iostream>
 #include <string>
@@ -74,27 +75,27 @@ bool BitcoinExchange::_parseDB()
   try {
     _db.setHeader(CSVParser::parseHeader(_dbFile, ','));
   } catch (const CSVParser::HeaderException& e) {
+    std::cout << "Caught exception while parsing DB-File header:\n"
+              << e.what() << std::endl;
     return false;
   }
 
-  // DEBUG:
-  std::cout << "_db.getHeader()[0]: " << _db.getHeader()[0] << std::endl;
-  std::cout << "_db.getHeader()[1]: " << _db.getHeader()[1] << std::endl;
-
   std::string line;
+  size_t      line_cnt = 1;
   while (!std::getline(_dbFile.getFile(), line).eof()) {
     std::pair<Date, float> row;
     try {
       row = CSVParser::parseRow(line);
     } catch (const CSVParser::RowException& e) {
-      std::cout << "caught exception while parsing DB: " << e.what()
-                << std::endl;
+      std::cout << "Caught exception while parsing DB in line " << line_cnt
+                << ":\n"
+                << e.what() << std::endl;
       return false;
     }
     _db.addRow(row.first, row.second);
+    line_cnt++;
   }
-
-  _db.print();
-
+  if (DEBUG)
+    _db.print();
   return true;
 }

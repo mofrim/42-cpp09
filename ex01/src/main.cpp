@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 14:09:39 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 17:56:38 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/05 15:44:35 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,10 @@ int main(int ac, char **av)
     return EXIT_FAILURE;
   }
 
-  rpn.printResult();
+  if (rpn.printResult() == KO) {
+    std::cout << "Error" << std::endl;
+    return EXIT_FAILURE;
+  }
 
   return EXIT_SUCCESS;
 }

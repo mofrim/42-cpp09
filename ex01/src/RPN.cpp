@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 17:46:49 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/05 00:11:15 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/05 17:46:19 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,11 @@ RPN::~RPN()
 
 // ------------------------------=[ methods ]=------------------------------ //
 
+// @brief parses the string and does a little more syntax checking.
+// @param the string from command line
+//
+// after parsing the top of the stack will be the left-most token. this
+// cannot be a operator because it would lack operands to operate on.
 bool RPN::parseStr(const std::string& str)
 {
   if (_rpnParser(str) == KO)
@@ -46,12 +51,24 @@ bool RPN::parseStr(const std::string& str)
   return OK;
 }
 
-void RPN::printResult()
+bool RPN::printResult()
 {
-  int res = _rpnCalc();
+  int res;
+  try {
+    res = _rpnCalc();
+  } catch (const std::runtime_error& e) {
+    return KO;
+  }
   std::cout << res << std::endl;
+  return OK;
 }
 
+// @brief parses a rpn-string
+// @description parses the tokens from cmdline. will fail invalid symbols are
+// used. also does a little syntax-checking in the end: the number of
+// number-tokens must always be one more than the number of operators because
+// every operator is binary.
+// @return a boolean value true, if parsing went fine, false if not.
 bool RPN::_rpnParser(const std::string& str)
 {
   size_t numCount = 0, opCount = 0;
@@ -87,12 +104,8 @@ bool RPN::_rpnParser(const std::string& str)
     }
     it++;
   }
-
-  // not actually parsing anymore, rather a first nice and easy syntactical
-  // check
   if (numCount != opCount + 1)
     return KO;
-
   return OK;
 }
 
@@ -103,6 +116,13 @@ bool RPN::_isValidOpChar(char c)
   return false;
 }
 
+// @brief the main calculation logic is implemented in here
+// @decription
+// @throws std::runtime_error if we have a syntactically malformed cmdline like
+// "1 + 2" or in the single semantically wrong case possible: div by zero.
+// @return int result
+//
+// TODO: The Algorithm explained...
 int RPN::_rpnCalc()
 {
   std::stack<int>        nums;
@@ -114,9 +134,8 @@ int RPN::_rpnCalc()
       _rpnStack.pop();
     }
     else {
-      // TODO: handle error nicely, "1 + 2" case. smells like exception
       if (nums.size() < 2)
-        return -42;
+        throw std::runtime_error("invalid cmdline");
       int b = nums.top();
       nums.pop();
       int a = nums.top();
@@ -132,6 +151,10 @@ int RPN::_rpnCalc()
         nums.push(a * b);
         break;
       case OP_DIV:
+        if (b == 0) {
+          std::cout << "Division by zero" << std::endl;
+          throw std::runtime_error("division by zero");
+        }
         nums.push(a / b);
         break;
       case NUM:
@@ -142,43 +165,3 @@ int RPN::_rpnCalc()
   }
   return nums.top();
 }
-
-// int RPN::_rpnCalc()
-// {
-//   std::stack<int>        nums;
-//   std::stack<e_rpnToken> ops;
-//
-//   while (!_rpnStack.empty()) {
-//     if (_rpnStack.top().type == NUM) {
-//       nums.push(_rpnStack.top().value);
-//       _rpnStack.pop();
-//     }
-//     else {
-//       ops.push(_rpnStack.top().type);
-//       _rpnStack.pop();
-//     }
-//   }
-//   while (nums.size() > 1 && ops.size() > 0) {
-//     int b = nums.top();
-//     nums.pop();
-//     int a = nums.top();
-//     nums.pop();
-//     switch (ops.top()) {
-//     case OP_PLUS:
-//       nums.push(a + b);
-//       break;
-//     case OP_MINUS:
-//       nums.push(a - b);
-//       break;
-//     case OP_MULT:
-//       nums.push(a * b);
-//       break;
-//     case OP_DIV:
-//       nums.push(a / b);
-//       break;
-//     case NUM:
-//       break;
-//     }
-//   }
-//   return nums.top();
-// }

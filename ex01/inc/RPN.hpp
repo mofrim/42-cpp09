@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 17:46:16 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 22:35:27 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/05 15:45:17 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,13 +23,6 @@ class RPN {
     // don't need them, don't want them
     RPN(const RPN& other);
     RPN& operator=(const RPN& other);
-
-    typedef enum {
-      P_START,
-      P_READ_NUM,
-      P_READ_OP,
-      P_READ_SPACE
-    } e_rpnParserState;
 
     typedef enum { NUM, OP_PLUS, OP_MINUS, OP_MULT, OP_DIV } e_rpnToken;
 
@@ -49,5 +42,5 @@ class RPN {
     ~RPN();
 
     bool parseStr(const std::string& str);
-    void printResult();
+    bool printResult();
 };

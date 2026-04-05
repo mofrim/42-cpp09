@@ -6,7 +6,7 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/04/04 14:11:25 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/04/04 17:47:40 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,11 +15,11 @@ NAME 		= RPN
 VPATH = ./src ./inc
 
 MAIN  	= main.cpp
-SRC			=
+SRC			= RPN.cpp
 OBJDIR	= obj
 OBJS		= $(patsubst %.cpp,$(OBJDIR)/%.o,$(SRC))
 CPP			= c++
-HDRS		=
+HDRS		= RPN.hpp
 
 INCDIR = ./inc
 

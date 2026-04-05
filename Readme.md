@@ -29,4 +29,4 @@ cat /dev/random | head -c 10000000 > moep.dat && ./btc moep.dat
 
 ## ex01 - Reverse Polish Notation
 
-
+[the wiki about RPN](https://en.wikipedia.org/wiki/Reverse_Polish_notation)

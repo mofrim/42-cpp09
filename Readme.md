@@ -30,3 +30,18 @@ cat /dev/random | head -c 10000000 > moep.dat && ./btc moep.dat
 ## ex01 - Reverse Polish Notation
 
 [the wiki about RPN](https://en.wikipedia.org/wiki/Reverse_Polish_notation)
+
+## ex02 - PmergeMe
+
+- [a 42's student write-up](https://dev.to/emuminov/human-explanation-and-step-by-step-visualisation-of-the-ford-johnson-algorithm-5g91)
+
+### Notes
+
+- duplicates do not work with this algo, so, exclude them, error, or whatever
+
+### A little Roadmap
+
+1. Understand `merge-sort` -> [wiki](https://en.wikipedia.org/wiki/Insertion_sort)
+2. Understand `insertion-sort` -> [wiki](https://en.wikipedia.org/wiki/Merge_sort)
+3. Understand `merge-insertion-sort` -> [wiki](https://en.wikipedia.org/wiki/Merge-insertion_sort)
+

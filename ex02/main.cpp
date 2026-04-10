@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:38:24 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/09 15:05:52 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/10 16:57:31 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,7 @@ int main(int ac, char **av)
   pm.printAfter();
   pm.printTime(VEC);
   // pm.printTime(DEQ);
+  // pm.printCompCounter();
+  // pm.printJakobsthal(10);
   return 0;
 }

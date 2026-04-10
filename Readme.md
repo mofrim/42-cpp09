@@ -38,6 +38,10 @@ cat /dev/random | head -c 10000000 > moep.dat && ./btc moep.dat
 ### Notes
 
 - duplicates do not work with this algo, so, exclude them, error, or whatever
+- `Binary Search / Insert` only works for already sorted lists of numbers!
+  Meaning: it must already be possible to seperate the list into a half with
+  elements smaller than the mid elem and half larger.
+
 
 ### A little Roadmap
 

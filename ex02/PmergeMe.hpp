@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:03 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/09 14:44:26 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/10 16:02:16 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,9 @@
 #define KO false
 #define OK true
 
+// as we are still hand-writing our code here, better keep it short.
+typedef unsigned int u32;
+
 typedef enum { VEC, DEQ } e_contiTypes;
 
 class PmergeMe {
@@ -30,8 +33,14 @@ class PmergeMe {
     float   _timeVec;
     float   _timeDeq;
 
-    std::vector<unsigned int> _vecNums;
-    std::deque<unsigned int>  _deqNums;
+    long _compCounter;
+
+    // the less-than function with comparison counting included
+    template <typename T>
+    bool _lessThan(const T& a, const T& b);
+
+    std::vector<u32> _vecNums;
+    std::deque<u32>  _deqNums;
 
     PmergeMe();
     PmergeMe(const PmergeMe& other);
@@ -45,6 +54,15 @@ class PmergeMe {
     template <typename T>
     bool _parseValidateInput(T& conti);
 
+    // the main algorithmic functions
+    u32  _jakobsthal(const u32& num) const;
+    void _pairSwap(
+        const size_t& i, const size_t& pairDist, std::vector<u32>& vec);
+    void _fordJohnson(u32 depth, std::vector<u32>& vec);
+
+    void _insertionSort();
+    void _binaryInsert();
+
   public:
     PmergeMe(int ac, char **av);
     ~PmergeMe();
@@ -52,6 +70,8 @@ class PmergeMe {
     void printBefore() const;
     void printAfter() const;
     void printTime(e_contiTypes conti) const;
+    void printCompCounter() const;
+    void printJakobsthal(const u32& k) const;
 
     bool mergeInsertSort();
 };

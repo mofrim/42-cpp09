@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 16:40:02 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/09 14:56:15 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/09 15:55:48 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,6 @@
 #include <cstdlib>
 #include <iostream>
 #include <limits>
-
-#ifndef DEBUG
-#define DEBUG 0
-#endif
 
 // --------------------------------=[ OCF ]=-------------------------------- //
 

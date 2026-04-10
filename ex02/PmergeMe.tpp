@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/09 14:31:30 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/09 15:06:52 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/10 15:53:03 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,4 +42,13 @@ bool PmergeMe::_parseValidateInput(T& conti)
     conti.push_back(val);
   }
   return OK;
+}
+
+template <typename T>
+bool PmergeMe::_lessThan(const T& a, const T& b)
+{
+  _compCounter++;
+  if (a < b)
+    return true;
+  return false;
 }

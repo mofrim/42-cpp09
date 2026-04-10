@@ -6,7 +6,7 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/04/09 15:01:24 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/04/10 17:25:06 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,7 +31,6 @@ endif
 
 all: $(NAME)
 
-
 $(OBJDIR):
 	mkdir -p $(OBJDIR)
 
@@ -45,7 +44,7 @@ debug: fclean
 	make DBG=yes
 
 debug-run: debug
-	./$(NAME)
+	./$(NAME) 5 2 3 4 7 1
 
 clean:
 	rm -rf $(OBJDIR)
@@ -72,6 +71,13 @@ test3000: $(NAME)
 	@nums="`shuf -i 1-100000 -n 3000 | tr "\n" " "`"; echo "generated nums:"; \
 		echo $$nums; ./$(NAME) $$nums
 
+test-dbg0: debug
+	./$(NAME) 7 1 5 2 3 4
+
+test-dbg1: debug
+	./$(NAME) 8 41 26 5 24 14 12 6 33 21 9
+
 re: fclean $(NAME)
 
-.PHONY: all clean fclean re bear run valgrind debug debug-run
+.PHONY: all clean fclean re bear run valgrind debug debug-run test-dbg0 \
+	test-dbg1

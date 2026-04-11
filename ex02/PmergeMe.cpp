@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:38 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/11 17:24:44 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/11 18:13:14 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -182,7 +182,6 @@ void _binaryInsert(
   size_t r      = mc.size() - 1;
   size_t target = 0;
   while (l < r) {
-    Utils::dbgPrintConti(mc);
     size_t m = l + ((r - l) / (2 * elemSize)) * elemSize;
     Utils::dbgPrint("_binaryInsert",
         "l = " + Utils::toString(l) + ", m = " + Utils::toString(m) +
@@ -197,16 +196,19 @@ void _binaryInsert(
     else
       l = m + elemSize;
   }
+
   // HACK:
   // FIXME: should normally be clear from the way intervalls are partitioned
   // QUESTION: shouldn't this be + elemSize maybe? or (vec[idx] > mc[r] && r ==
   // mc.size() - 1)
-  target = r + (vec[idx] > mc[r]);
+  target = r + (vec[idx] > mc[r]) * elemSize;
 
   Utils::dbgPrint("_binaryInsert", "targetIdx = " + Utils::toString(target));
 
   for (size_t i = 0; i < elemSize; i++)
     mc.insert(mc.begin() + target - elemSize + 1, vec[idx - i]);
+  Utils::dbgPrint("_binaryInsert", "mainchain after insert:");
+  Utils::dbgPrintConti(mc);
 }
 
 // returns a vector containing the sequence of indices following the
@@ -244,9 +246,10 @@ std::vector<size_t> PmergeMe::_getQueueIndices(
   std::vector<size_t> qidxs;
   size_t              i             = 2;
   bool                maxIdxReached = false;
+
   while (!maxIdxReached) {
     std::vector<size_t> idxs;
-    for (size_t j = _jakobsthal(i - 1) + 1; j < _jakobsthal(i); j++) {
+    for (size_t j = _jakobsthal(i - 1) + 1; j <= _jakobsthal(i); j++) {
       if (j > maxIdx) {
         maxIdxReached = true;
         break;
@@ -357,7 +360,10 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
   }
   // size_t rawLenMainChain = vec.size() - leftOverNums;
   // mainChain.resize(rawLenMainChain);
+  Utils::dbgPrint("fj", "mainChain before sorting:");
   Utils::dbgPrintConti(mainChain);
+  Utils::dbgPrint("fj", "vec before sorting:");
+  Utils::dbgPrintConti(vec);
 
   // -------------------=[   do the funky jakobsthal algo ]=-------------------
 
@@ -365,13 +371,16 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
   // struct to carry them along more efficiently
   std::vector<size_t> qIndices =
       _getQueueIndices(numOfPairs + leftOverElems, pairSize, elemSize);
-  Utils::dbgPrint("moep", "qIndices:");
+
+  Utils::dbgPrint("fj", "qIndices:");
   Utils::dbgPrintConti(qIndices);
 
   for (std::vector<size_t>::iterator idx = qIndices.begin();
       idx != qIndices.end();
       idx++)
     _binaryInsert(vec, *idx, mainChain, elemSize);
+
+  Utils::dbgPrint("fj", "mainChain after sorting:");
   Utils::dbgPrintConti(mainChain);
 
   // FIXME: this is not safe yet!! can lead to duplicate values afer some level.

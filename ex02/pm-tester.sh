@@ -1,7 +1,15 @@
 #!/usr/bin/env bash
 
+quiet=0
+if [ $# -gt 0 ] && [ "$1" = "-q" ]; then
+	quiet=1
+fi
+
+
 function maketest() {
-	echo "$@"
+	if [ $quiet = 0 ]; then
+		echo "$@"
+	fi
 	tmpInput=$(mktemp)
 	echo $@ | sed 's/ /\n/g' | sort -n > $tmpInput
 	tmpPmerge=$(mktemp)
@@ -10,25 +18,33 @@ function maketest() {
 
 	test_success=1
 
-	echo "------------------"
-	echo ">>> diff:"
+	if [ $quiet = 0 ]; then
+		echo "------------------"
+		echo ">>> diff:"
+	fi 
 	if ! diff -q $tmpPmerge $tmpInput > /dev/null; then
+	if [ $quiet = 0 ]; then
 		diff $tmpPmerge $tmpInput
+	fi
 		test_success=0
 	else
+	if [ $quiet = 0 ]; then
 		echo ">>> cool!"
 	fi
-	echo "------------------"
-	echo ">>> PmergeMe-Out:"
-	sed -z -i 's/\n/ /g' $tmpPmerge
-	cat $tmpPmerge
-	echo
-	echo "------------------"
-	echo ">>> Sort-Out:"
-	sed -z -i 's/\n/ /g' $tmpInput
-	cat $tmpInput
-	echo
-	echo "------------------"
+	fi
+	if [ $quiet = 0 ]; then
+		echo "------------------"
+		echo ">>> PmergeMe-Out:"
+		sed -z -i 's/\n/ /g' $tmpPmerge
+		cat $tmpPmerge
+		echo
+		echo "------------------"
+		echo ">>> Sort-Out:"
+		sed -z -i 's/\n/ /g' $tmpInput
+		cat $tmpInput
+		echo
+		echo "------------------"
+	fi
 	rm $tmpPmerge
 	rm $tmpInput
 	if [ $test_success -eq 0 ]; then
@@ -56,4 +72,25 @@ maketest 9 109 50 216 41 116 20 170 60 35 108 190 24 59 267 168 102 120 220 26 1
 
 maketest `shuf -i 1-300 -n 34 | tr "\n" " "`
 maketest `shuf -i 1-10000 -n 5000 | tr "\n" " "`
-maketest `shuf -i 1-10000 -n 9000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 15000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 15000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 15000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 15000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 15000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 15000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 15000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 15000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 15000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 15000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 15000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 5001 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 5103 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 5007 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 5000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 5000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 5000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 5000 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 7077 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 5002 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 5005 | tr "\n" " "`
+maketest `shuf -i 1-100000 -n 5555 | tr "\n" " "`

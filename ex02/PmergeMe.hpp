@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:03 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/10 16:02:16 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/10 23:31:35 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,11 @@ class PmergeMe {
     u32  _jakobsthal(const u32& num) const;
     void _pairSwap(
         const size_t& i, const size_t& pairDist, std::vector<u32>& vec);
+    std::vector<size_t> _getQueueIndices(
+        size_t numOfPairsCeil, size_t pairSize, size_t elemSize);
     void _fordJohnson(u32 depth, std::vector<u32>& vec);
 
     void _insertionSort();
-    void _binaryInsert();
 
   public:
     PmergeMe(int ac, char **av);

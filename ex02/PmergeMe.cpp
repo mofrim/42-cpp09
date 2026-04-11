@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:38 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/10 18:02:34 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/11 08:32:33 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,13 +113,13 @@ bool PmergeMe::mergeInsertSort()
 }
 
 void PmergeMe::_pairSwap(
-    const size_t& i, const size_t& pairDist, std::vector<u32>& vec)
+    const size_t& i, const size_t& pairSize, std::vector<u32>& vec)
 {
   u32 tmp;
-  for (size_t k = 0; k < pairDist; k++) {
+  for (size_t k = 0; k < pairSize; k++) {
     tmp                   = vec[i - k];
-    vec[i - k]            = vec[i - pairDist - k];
-    vec[i - pairDist - k] = tmp;
+    vec[i - k]            = vec[i - pairSize - k];
+    vec[i - pairSize - k] = tmp;
   }
 }
 
@@ -128,8 +128,8 @@ void PmergeMe::_pairSwap(
 // will see what fits better for the code.
 u32 PmergeMe::_jakobsthal(const u32& k) const
 {
-  // return (pow(2, k + 1) + pow(-1, k)) / 3;
-  return (pow(2, k) - pow(-1, k)) / 3;
+  return (pow(2, k + 1) + pow(-1, k)) / 3;
+  // return (pow(2, k) - pow(-1, k)) / 3;
 }
 
 void PmergeMe::printJakobsthal(const u32& k) const
@@ -138,84 +138,209 @@ void PmergeMe::printJakobsthal(const u32& k) const
     std::cout << "jakobsthal[" << i << "] = " << _jakobsthal(i) << std::endl;
 }
 
+// gimme the idx of the larger number, and all params specifying how big an elem
+// at the current depth is, and i print you the elem, surrounded by brackets
+void _printElem(std::vector<u32>& vec, size_t idx, size_t pairSize)
+{
+  std::cout << "(";
+  for (size_t i = 1; i <= pairSize; i++)
+    std::cout << vec[idx - pairSize + i] << (i + 1 <= pairSize ? " " : "");
+  std::cout << ")";
+}
+
+void _copyElem(
+    std::vector<u32>& src, std::vector<u32>& dest, size_t idx, size_t pairSize)
+{
+  for (size_t i = 1; i <= pairSize; i++)
+    dest.push_back(src[idx - pairSize + i]);
+}
+
+// main resource: https://en.wikipedia.org/wiki/Binary_search
+void _binaryInsert(
+    std::vector<u32>& vec, size_t idx, std::vector<u32>& mc, size_t elemSize)
+{
+  // size_t l      = 0;
+  // size_t r      = mc.size() - 1;
+  // size_t target = 0;
+  // while (l != r) {
+  //   Utils::dbgPrintConti(mc);
+  //   size_t m = l + ceil((float)(r - l) / 2) / elemSize;
+  //   Utils::dbgPrint("_binaryInsert", "m = " + Utils::toString(m));
+  //   if (mc[m] > vec[idx]) {
+  //     Utils::dbgPrint("_binaryInsert",
+  //         "mc[m] = " + Utils::toString(mc[m]) + ", vec[idx] = " +
+  //             Utils::toString(vec[idx]) + ", m = " + Utils::toString(m));
+  //     r = m - 1;
+  //   }
+  //   else
+  //     l = m;
+  // }
+  // target = l;
+  // Utils::dbgPrint("_binaryInsert", "targetIdx = " + Utils::toString(target));
+
+  size_t l      = elemSize - 1;
+  size_t r      = mc.size() - 1;
+  size_t target = 0;
+  while (l < r) {
+    Utils::dbgPrintConti(mc);
+    size_t m = l + ((r - l) / (2 * elemSize)) * elemSize;
+    Utils::dbgPrint("_binaryInsert",
+        "l = " + Utils::toString(l) + ", m = " + Utils::toString(m) +
+            ", r = " + Utils::toString(r));
+    if (mc[m] > vec[idx]) {
+      Utils::dbgPrint("_binaryInsert",
+          "mc[m] = " + Utils::toString(mc[m]) + ", vec[idx] = " +
+              Utils::toString(vec[idx]) + ", m = " + Utils::toString(m));
+      r = m;
+    }
+    else
+      l = m + elemSize;
+  }
+  target = r;
+  Utils::dbgPrint("_binaryInsert", "targetIdx = " + Utils::toString(target));
+
+  for (size_t i = 0; i < elemSize; i++)
+    mc.insert(mc.begin() + target - elemSize + 1, vec[idx - i]);
+}
+
+// returns a vector containing the sequence of indices following the
+// jakobsthal-ordering. the b_t_k from the book.
+// the magical calculation
+//
+//    (j-1) * pairSize + elemSize - 1
+//
+// maps the determined theoretical idx to the matching idx in the current
+// main container and makes it point to the "larger" which is important one
+// for the comparisons
+std::vector<size_t> PmergeMe::_getQueueIndices(
+    size_t numOfPairsCeil, size_t pairSize, size_t elemSize)
+{
+  size_t n = numOfPairsCeil;
+  while (_jakobsthal(n) > numOfPairsCeil)
+    n--;
+  std::vector<size_t> idx;
+  for (size_t i = 2; i <= n + 1; i++)
+    for (size_t j = _jakobsthal(i); j > _jakobsthal(i - 1); j--)
+      if (j <= numOfPairsCeil)
+        idx.push_back((j - 1) * pairSize + elemSize - 1);
+  return idx;
+}
+
 void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
 {
-  size_t step = pow(2, depth);
+  Utils::dbgPrintConti(vec);
+  size_t pairSize = pow(2, depth);
 
-  if (step > vec.size())
+  if (pairSize > vec.size())
     return;
 
-  size_t pairDist = pow(2, depth - 1);
+  size_t elemSize = pow(2, depth - 1);
 
-  for (size_t i = step - 1; i < _size; i += step)
-    if (_lessThan(_vecNums[i], _vecNums[i - pairDist]))
-      _pairSwap(i, pairDist, vec);
+  for (size_t i = pairSize - 1; i < _size; i += pairSize)
+    if (_lessThan(_vecNums[i], _vecNums[i - elemSize]))
+      _pairSwap(i, elemSize, vec);
 
   Utils::dbgPrint("fj", "depth: " + Utils::toString(depth));
-  Utils::dbgPrintConti(vec);
 
   _fordJohnson(depth + 1, vec);
 
-  // binary insertion means: in a already sorted list you can find the pos of a
-  // to-be-sorted-in elem by comparing with the middle elem and then choossing
-  // right or left branch for recursing into
+  // floor(n/2)
+  size_t numOfPairs = vec.size() / pairSize;
 
-  size_t numOfPairs      = vec.size() / step;
-  size_t leftOver        = (vec.size() % step) / pairDist;
-  size_t sizeOfQueue     = numOfPairs - 1 + leftOver;
+  // ceil(n/2)
+  size_t numOfPairsCeil  = ceil((float)vec.size() / pairSize);
+  size_t leftOverNums    = vec.size() % elemSize;
+  size_t leftOverElems   = (vec.size() % pairSize) / elemSize;
+  size_t sizeOfQueue     = numOfPairs - 1 + leftOverElems;
   size_t sizeOfMainChain = numOfPairs + 1;
   u32    jakobsthalDiff = _jakobsthal(numOfPairs) - _jakobsthal(numOfPairs - 1);
 
-  Utils::dbgPrint("fj",
-      "numOfPairs = " + Utils::toString(numOfPairs) + " @ depth = " +
-          Utils::toString(depth) + ", step = " + Utils::toString(step) +
+  // if there is no full elem in the queue -> go up one depth-level
+  if (sizeOfQueue == 0) {
+    Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")", "");
+    return;
+  }
+
+  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+      "numOfPairs = " + Utils::toString(numOfPairs) +
+          ", numOfPairsCeil = " + Utils::toString(numOfPairsCeil) +
+          ", elemSize = " + Utils::toString(elemSize) +
+          ", pairSize = " + Utils::toString(pairSize) +
+          ", leftOverElems = " + Utils::toString(leftOverElems) +
+          ", leftOverNums = " + Utils::toString(leftOverNums) +
           ", jakDiff = " + Utils::toString(jakobsthalDiff));
-  Utils::dbgPrint("fj", "pairDist: " + Utils::toString(pairDist));
 
-  Utils::dbgPrint("fj",
-      "sizeOfMainChain: " + Utils::toString(sizeOfMainChain) +
-          ", sizeOfQueue: " + Utils::toString(sizeOfQueue));
+  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+      "sizeOfMainChain = " + Utils::toString(sizeOfMainChain) +
+          ", sizeOfQueue = " + Utils::toString(sizeOfQueue));
 
-  // every pair is sorted. so we now have to find the main_chain. the main chain
-  // consists of every max-elem-index
-
-  // print main-chain
-  // if (DEBUG) {
-  //   std::cout << "The main-chain:\n  ";
-  //   for (size_t i = 0; i < sizeOfMainChain * pairDist; i++) {
-  //     if (i == 0)
-  //       std::cout << "(";
-  //     std::cout << vec[i];
-  //     if ((i + 1) % pairDist == 0)
-  //       std::cout << ")(";
-  //     else
-  //       std::cout << " ";
-  //   }
-  //   std::cout << ")" << std::endl;
-  // }
+  // DEBUG: print the main-chain AND the queue
   if (DEBUG) {
-    size_t a_max = (sizeOfMainChain - 1) * step;
-    std::cout << "The main-chain:\n  ";
-    for (size_t i = 0; i < a_max;) {
-      if (i == 0)
-        std::cout << "(";
-
-      std::cout << vec[i];
-
-      if ((i + 1) % pairDist == 0 && i + pairDist < a_max)
-        std::cout << ")(";
-      else if ((i + 1) % pairDist == 0 && i + pairDist >= a_max)
-        std::cout << ")";
+    std::cout << "The Main-Chain:\n  ";
+    size_t a_max = (sizeOfMainChain - 1) * pairSize;
+    for (size_t i = elemSize - 1; i < a_max;) {
+      _printElem(vec, i, elemSize);
+      if (i < pairSize - 1)
+        i += elemSize;
       else
-        std::cout << " ";
-
-      if (i < step - 1)
-        i++;
-      else
-        i += step;
+        i += pairSize;
     }
     std::cout << std::endl;
+
+    std::cout << "The Queue:\n  ";
+    if (sizeOfQueue == 0)
+      std::cout << "(null)";
+    for (size_t i = pairSize + elemSize - 1; i < _size; i += pairSize)
+      _printElem(vec, i, elemSize);
+    std::cout << std::endl;
   }
+
+  // now...
+  // - take an elem from the queue (following jakobsthal ordering)
+  // - insert it into main-chain
+  // - update main-chain info in order to respect the new member 😬
+  //
+  // ... well i think from here on it will be hard to work completely in-place.
+  // maybe i need to keep track of the last idx of any insertable elem. bc, the
+  // container up to this idx will only be re-arranged. meaning: i can work with
+  // a completely new container copy at first containining the initial
+  // main-chain, but then grows as queue-elems get inserted, finally i can
+  // overwrite _vecNums starting from the begin with the final main-chain after
+  // each step. elems, that are not in the queue won't be touched and are always
+  // at the end.
+
+  // prepare the main-chain
+  std::vector<u32> mainChain;
+  size_t           a_max = (sizeOfMainChain - 1) * pairSize;
+  for (size_t i = elemSize - 1; i < a_max;) {
+    _copyElem(vec, mainChain, i, elemSize);
+    if (i < pairSize - 1)
+      i += elemSize;
+    else
+      i += pairSize;
+  }
+  // size_t rawLenMainChain = vec.size() - leftOverNums;
+  // mainChain.resize(rawLenMainChain);
+  Utils::dbgPrintConti(mainChain);
+
+  // -------------------=[   do the funky jakobsthal algo ]=-------------------
+
+  // TODO: maybe make most of those variables class private members. or design a
+  // struct to carry them along more efficiently
+  std::vector<size_t> qIndices =
+      _getQueueIndices(numOfPairsCeil, pairSize, elemSize);
+  Utils::dbgPrint("moep", "qIndices:");
+  Utils::dbgPrintConti(qIndices);
+
+  for (std::vector<size_t>::iterator idx = qIndices.begin();
+      idx != qIndices.end();
+      idx++)
+    _binaryInsert(vec, *idx, mainChain, elemSize);
+  Utils::dbgPrintConti(mainChain);
+
+  // FIXME: this is not safe yet!! can lead to duplicate values afer some level.
+  for (size_t i = 0; i < mainChain.size(); i++)
+    vec[i] = mainChain[i];
 }
 
 void PmergeMe::_insertionSort()

@@ -14,6 +14,16 @@ sizeOfMainChain = 2
 
 indices for printing 0, 1, 2, 3
 
+in depth = 1 without insertion we still have
+
+`(2 5) (1 7) (3 4)`
+
+but now i would like to print
+
+0, 1, 3, 5
+
+
+
 ## Example 1
 
 Initial Sequence: `7 1 5 2 3 4`

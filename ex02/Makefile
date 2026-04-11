@@ -6,7 +6,7 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/04/10 17:25:06 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/04/11 08:05:48 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -65,6 +65,22 @@ fclean: clean
 
 test: $(NAME)
 	@nums="`shuf -i 1-100000 -n 42 | tr "\n" " "`"; echo "generated nums:"; \
+		echo $$nums; ./$(NAME) $$nums
+
+test10: $(NAME)
+	@nums="`shuf -i 1-100 -n 10 | tr "\n" " "`"; echo "generated nums:"; \
+		echo $$nums; ./$(NAME) $$nums
+
+test33: $(NAME)
+	@nums="`shuf -i 1-100 -n 33 | tr "\n" " "`"; echo "generated nums:"; \
+		echo $$nums; ./$(NAME) $$nums
+
+test50: $(NAME)
+	@nums="`shuf -i 1-100 -n 50 | tr "\n" " "`"; echo "generated nums:"; \
+		echo $$nums; ./$(NAME) $$nums
+
+test200: $(NAME)
+	@nums="`shuf -i 1-100 -n 50 | tr "\n" " "`"; echo "generated nums:"; \
 		echo $$nums; ./$(NAME) $$nums
 
 test3000: $(NAME)

@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:38 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/11 08:32:33 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/11 17:24:44 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -186,7 +186,8 @@ void _binaryInsert(
     size_t m = l + ((r - l) / (2 * elemSize)) * elemSize;
     Utils::dbgPrint("_binaryInsert",
         "l = " + Utils::toString(l) + ", m = " + Utils::toString(m) +
-            ", r = " + Utils::toString(r));
+            ", r = " + Utils::toString(r) + ", idx = " + Utils::toString(idx) +
+            ", vec[idx] = " + Utils::toString(vec[idx]));
     if (mc[m] > vec[idx]) {
       Utils::dbgPrint("_binaryInsert",
           "mc[m] = " + Utils::toString(mc[m]) + ", vec[idx] = " +
@@ -196,7 +197,12 @@ void _binaryInsert(
     else
       l = m + elemSize;
   }
-  target = r;
+  // HACK:
+  // FIXME: should normally be clear from the way intervalls are partitioned
+  // QUESTION: shouldn't this be + elemSize maybe? or (vec[idx] > mc[r] && r ==
+  // mc.size() - 1)
+  target = r + (vec[idx] > mc[r]);
+
   Utils::dbgPrint("_binaryInsert", "targetIdx = " + Utils::toString(target));
 
   for (size_t i = 0; i < elemSize; i++)
@@ -212,18 +218,48 @@ void _binaryInsert(
 // maps the determined theoretical idx to the matching idx in the current
 // main container and makes it point to the "larger" which is important one
 // for the comparisons
+// std::vector<size_t> PmergeMe::_getQueueIndices(
+//     size_t maxIdx, size_t pairSize, size_t elemSize)
+// {
+//   size_t n = maxIdx;
+//   Utils::dbgPrint("_getQueueIndices", "maxIdx = " + Utils::toString(maxIdx));
+//   while (_jakobsthal(n) > maxIdx)
+//     n--;
+//   std::vector<size_t> idx;
+//   Utils::dbgPrint("_getQueueIndices", "n = " + Utils::toString(n));
+//   for (size_t i = 2; i <= n + 1; i++)
+//     for (size_t j = _jakobsthal(i); j > _jakobsthal(i - 1); j--) {
+//       if (j <= maxIdx) {
+//         Utils::dbgPrint("_getQueueIndices", "j = " + Utils::toString(j));
+//         idx.push_back((j - 1) * pairSize + elemSize - 1);
+//       }
+//       std::cout << "j: " << j << "maxIdx: " << maxIdx << std::endl;
+//     }
+//   return idx;
+// }
+
 std::vector<size_t> PmergeMe::_getQueueIndices(
-    size_t numOfPairsCeil, size_t pairSize, size_t elemSize)
+    size_t maxIdx, size_t pairSize, size_t elemSize)
 {
-  size_t n = numOfPairsCeil;
-  while (_jakobsthal(n) > numOfPairsCeil)
-    n--;
-  std::vector<size_t> idx;
-  for (size_t i = 2; i <= n + 1; i++)
-    for (size_t j = _jakobsthal(i); j > _jakobsthal(i - 1); j--)
-      if (j <= numOfPairsCeil)
-        idx.push_back((j - 1) * pairSize + elemSize - 1);
-  return idx;
+  std::vector<size_t> qidxs;
+  size_t              i             = 2;
+  bool                maxIdxReached = false;
+  while (!maxIdxReached) {
+    std::vector<size_t> idxs;
+    for (size_t j = _jakobsthal(i - 1) + 1; j < _jakobsthal(i); j++) {
+      if (j > maxIdx) {
+        maxIdxReached = true;
+        break;
+      }
+      idxs.push_back((j - 1) * pairSize + elemSize - 1);
+    }
+    for (std::vector<size_t>::reverse_iterator rit = idxs.rbegin();
+        rit != idxs.rend();
+        rit++)
+      qidxs.push_back(*rit);
+    i++;
+  }
+  return qidxs;
 }
 
 void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
@@ -328,7 +364,7 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
   // TODO: maybe make most of those variables class private members. or design a
   // struct to carry them along more efficiently
   std::vector<size_t> qIndices =
-      _getQueueIndices(numOfPairsCeil, pairSize, elemSize);
+      _getQueueIndices(numOfPairs + leftOverElems, pairSize, elemSize);
   Utils::dbgPrint("moep", "qIndices:");
   Utils::dbgPrintConti(qIndices);
 

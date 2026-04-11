@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:38 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/11 18:13:14 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/11 18:17:37 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -156,28 +156,12 @@ void _copyElem(
 }
 
 // main resource: https://en.wikipedia.org/wiki/Binary_search
+// FIXME: this is not yet optimal and i would really like to understand what is
+// exactly going on here. for now it works, but i am pretty sure we can avoid
+// the final comparison
 void _binaryInsert(
     std::vector<u32>& vec, size_t idx, std::vector<u32>& mc, size_t elemSize)
 {
-  // size_t l      = 0;
-  // size_t r      = mc.size() - 1;
-  // size_t target = 0;
-  // while (l != r) {
-  //   Utils::dbgPrintConti(mc);
-  //   size_t m = l + ceil((float)(r - l) / 2) / elemSize;
-  //   Utils::dbgPrint("_binaryInsert", "m = " + Utils::toString(m));
-  //   if (mc[m] > vec[idx]) {
-  //     Utils::dbgPrint("_binaryInsert",
-  //         "mc[m] = " + Utils::toString(mc[m]) + ", vec[idx] = " +
-  //             Utils::toString(vec[idx]) + ", m = " + Utils::toString(m));
-  //     r = m - 1;
-  //   }
-  //   else
-  //     l = m;
-  // }
-  // target = l;
-  // Utils::dbgPrint("_binaryInsert", "targetIdx = " + Utils::toString(target));
-
   size_t l      = elemSize - 1;
   size_t r      = mc.size() - 1;
   size_t target = 0;
@@ -201,6 +185,7 @@ void _binaryInsert(
   // FIXME: should normally be clear from the way intervalls are partitioned
   // QUESTION: shouldn't this be + elemSize maybe? or (vec[idx] > mc[r] && r ==
   // mc.size() - 1)
+
   target = r + (vec[idx] > mc[r]) * elemSize;
 
   Utils::dbgPrint("_binaryInsert", "targetIdx = " + Utils::toString(target));

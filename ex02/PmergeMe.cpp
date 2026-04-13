@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:38 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/13 17:20:07 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/13 17:47:27 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -223,26 +223,6 @@ void PmergeMe::_binaryInsert(std::vector<u32>& vec,
 // maps the determined theoretical idx to the matching idx in the current
 // main container and makes it point to the "larger" which is important one
 // for the comparisons
-// std::vector<size_t> PmergeMe::_getQueueIndices(
-//     size_t maxIdx, size_t pairSize, size_t elemSize)
-// {
-//   size_t n = maxIdx;
-//   Utils::dbgPrint("_getQueueIndices", "maxIdx = " + Utils::toString(maxIdx));
-//   while (_jakobsthal(n) > maxIdx)
-//     n--;
-//   std::vector<size_t> idx;
-//   Utils::dbgPrint("_getQueueIndices", "n = " + Utils::toString(n));
-//   for (size_t i = 2; i <= n + 1; i++)
-//     for (size_t j = _jakobsthal(i); j > _jakobsthal(i - 1); j--) {
-//       if (j <= maxIdx) {
-//         Utils::dbgPrint("_getQueueIndices", "j = " + Utils::toString(j));
-//         idx.push_back((j - 1) * pairSize + elemSize - 1);
-//       }
-//       std::cout << "j: " << j << "maxIdx: " << maxIdx << std::endl;
-//     }
-//   return idx;
-// }
-
 std::vector<size_t> PmergeMe::_getQueueIndices(
     size_t maxIdx, size_t pairSize, size_t elemSize)
 {
@@ -282,14 +262,14 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
     if (_lessThan(_vecNums[i], _vecNums[i - elemSize]))
       _pairSwap(i, elemSize, vec);
 
-  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
-      "Num of Comparisons after swap: " + Utils::toString(_compCounter));
-  Utils::dbgPrint("fj", "depth: " + Utils::toString(depth));
+  // Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+  //     "Num of Comparisons after swap: " + Utils::toString(_compCounter));
 
   _fordJohnson(depth + 1, vec);
 
-  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
-      "Num of Comparisons after recursion: " + Utils::toString(_compCounter));
+  // Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+  //     "Num of Comparisons after recursion: " +
+  //     Utils::toString(_compCounter));
 
   // floor(n/2)
   size_t numOfPairs = vec.size() / pairSize;
@@ -378,14 +358,20 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
 
   Utils::dbgPrint("fj", "qIndices:");
   Utils::dbgPrintConti(qIndices);
+  for (size_t i = 0; i < qIndices.size(); i++)
+    std::cout << (qIndices[i] - elemSize + 1) / pairSize + 1 << " ";
+  std::cout << std::endl;
 
   std::vector<size_t>::iterator idx = qIndices.begin();
   while (idx != qIndices.end()) {
+    int prevComps = _compCounter;
     if (*idx == *std::max_element(qIndices.begin(), qIndices.end()))
       _binaryInsert(vec, *idx, mainChain, elemSize, true);
     else
       _binaryInsert(vec, *idx, mainChain, elemSize, false);
     idx++;
+    Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+        "Comps done: " + Utils::toString(_compCounter - prevComps));
   }
 
   Utils::dbgPrint("fj", "mainChain after sorting:");

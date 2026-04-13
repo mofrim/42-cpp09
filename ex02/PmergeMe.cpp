@@ -6,11 +6,12 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:38 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/11 18:17:37 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/13 14:53:03 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PmergeMe.hpp"
+#include "Utils.hpp"
 
 #include <cerrno>
 #include <climits>
@@ -18,7 +19,6 @@
 #include <iomanip>
 #include <iostream>
 #include <limits>
-#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -52,7 +52,7 @@ PmergeMe::PmergeMe(int size, char **args):
 
 void PmergeMe::printTime(e_contiTypes conti) const
 {
-  std::cout << "Time to process a range of " << _size - 1 << " elements with "
+  std::cout << "Time to process a range of " << _size << " elements with "
             << (conti == VEC ? "std::vector" : "std::deque") << ": "
             << std::fixed << std::setprecision(6)
             << (conti == VEC ? _timeVec : _timeDeq) << " ms" << std::endl;
@@ -264,9 +264,14 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
     if (_lessThan(_vecNums[i], _vecNums[i - elemSize]))
       _pairSwap(i, elemSize, vec);
 
+  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+      "Num of Comparisons after swap: " + Utils::toString(_compCounter));
   Utils::dbgPrint("fj", "depth: " + Utils::toString(depth));
 
   _fordJohnson(depth + 1, vec);
+
+  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+      "Num of Comparisons after recursion: " + Utils::toString(_compCounter));
 
   // floor(n/2)
   size_t numOfPairs = vec.size() / pairSize;
@@ -277,7 +282,6 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
   size_t leftOverElems   = (vec.size() % pairSize) / elemSize;
   size_t sizeOfQueue     = numOfPairs - 1 + leftOverElems;
   size_t sizeOfMainChain = numOfPairs + 1;
-  u32    jakobsthalDiff = _jakobsthal(numOfPairs) - _jakobsthal(numOfPairs - 1);
 
   // if there is no full elem in the queue -> go up one depth-level
   if (sizeOfQueue == 0) {
@@ -291,8 +295,7 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
           ", elemSize = " + Utils::toString(elemSize) +
           ", pairSize = " + Utils::toString(pairSize) +
           ", leftOverElems = " + Utils::toString(leftOverElems) +
-          ", leftOverNums = " + Utils::toString(leftOverNums) +
-          ", jakDiff = " + Utils::toString(jakobsthalDiff));
+          ", leftOverNums = " + Utils::toString(leftOverNums));
 
   Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
       "sizeOfMainChain = " + Utils::toString(sizeOfMainChain) +
@@ -343,8 +346,6 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
     else
       i += pairSize;
   }
-  // size_t rawLenMainChain = vec.size() - leftOverNums;
-  // mainChain.resize(rawLenMainChain);
   Utils::dbgPrint("fj", "mainChain before sorting:");
   Utils::dbgPrintConti(mainChain);
   Utils::dbgPrint("fj", "vec before sorting:");
@@ -368,9 +369,12 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
   Utils::dbgPrint("fj", "mainChain after sorting:");
   Utils::dbgPrintConti(mainChain);
 
-  // FIXME: this is not safe yet!! can lead to duplicate values afer some level.
   for (size_t i = 0; i < mainChain.size(); i++)
     vec[i] = mainChain[i];
+
+  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+      "Num of Comparisons at the end of this level: " +
+          Utils::toString(_compCounter));
 }
 
 void PmergeMe::_insertionSort()

@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:38:24 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/11 17:24:57 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/13 14:47:28 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,6 @@ int main(int ac, char **av)
     return 0;
   }
 
-  Utils::dbgPrint("main", "ac: " + Utils::toString(ac));
-
   PmergeMe pm(ac - 1, av + 1);
 
   if (pm.mergeInsertSort() == KO)
@@ -32,7 +30,7 @@ int main(int ac, char **av)
   pm.printAfter();
   pm.printTime(VEC);
   // pm.printTime(DEQ);
-  // pm.printCompCounter();
+  pm.printCompCounter();
   // pm.printJakobsthal(25);
   return 0;
 }

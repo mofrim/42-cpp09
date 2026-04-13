@@ -6,13 +6,14 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:38 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/13 14:53:03 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/13 17:20:07 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PmergeMe.hpp"
 #include "Utils.hpp"
 
+#include <algorithm>
 #include <cerrno>
 #include <climits>
 #include <cmath>
@@ -159,19 +160,24 @@ void _copyElem(
 // FIXME: this is not yet optimal and i would really like to understand what is
 // exactly going on here. for now it works, but i am pretty sure we can avoid
 // the final comparison
-void _binaryInsert(
-    std::vector<u32>& vec, size_t idx, std::vector<u32>& mc, size_t elemSize)
+void PmergeMe::_binaryInsert(std::vector<u32>& vec,
+    size_t                                     idx,
+    std::vector<u32>&                          mc,
+    size_t                                     elemSize,
+    bool                                       first)
 {
   size_t l      = elemSize - 1;
   size_t r      = mc.size() - 1;
   size_t target = 0;
+  size_t m      = 0;
   while (l < r) {
-    size_t m = l + ((r - l) / (2 * elemSize)) * elemSize;
+    m = l + ((r - l) / (2 * elemSize)) * elemSize;
     Utils::dbgPrint("_binaryInsert",
         "l = " + Utils::toString(l) + ", m = " + Utils::toString(m) +
             ", r = " + Utils::toString(r) + ", idx = " + Utils::toString(idx) +
             ", vec[idx] = " + Utils::toString(vec[idx]));
-    if (mc[m] > vec[idx]) {
+    // if (vec[idx] < mc[m] ) {
+    if (_lessThan(vec[idx], mc[m])) {
       Utils::dbgPrint("_binaryInsert",
           "mc[m] = " + Utils::toString(mc[m]) + ", vec[idx] = " +
               Utils::toString(vec[idx]) + ", m = " + Utils::toString(m));
@@ -186,14 +192,26 @@ void _binaryInsert(
   // QUESTION: shouldn't this be + elemSize maybe? or (vec[idx] > mc[r] && r ==
   // mc.size() - 1)
 
-  target = r + (vec[idx] > mc[r]) * elemSize;
+  // if (r == elemSize - 1 || r != mc.size() - 1)
+  //   target = r;
+  // else
+  //   target = r + (_lessThan(mc[r], vec[idx])) * elemSize;
+  if (first && r == mc.size() - 1)
+    target = r + (_lessThan(mc[r], vec[idx])) * elemSize;
+  else
+    target = r;
 
   Utils::dbgPrint("_binaryInsert", "targetIdx = " + Utils::toString(target));
 
+  // std::vector::insert inserts elements _before_ the specified position
+  // as we have localized the leading number of a pair we have to skip back to
+  // the smaller end of an element. i.e. in index calculus
   for (size_t i = 0; i < elemSize; i++)
     mc.insert(mc.begin() + target - elemSize + 1, vec[idx - i]);
   Utils::dbgPrint("_binaryInsert", "mainchain after insert:");
   Utils::dbgPrintConti(mc);
+  Utils::dbgPrint("_binaryInsert",
+      "Number of Comparisons: " + Utils::toString(_compCounter));
 }
 
 // returns a vector containing the sequence of indices following the
@@ -361,10 +379,14 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
   Utils::dbgPrint("fj", "qIndices:");
   Utils::dbgPrintConti(qIndices);
 
-  for (std::vector<size_t>::iterator idx = qIndices.begin();
-      idx != qIndices.end();
-      idx++)
-    _binaryInsert(vec, *idx, mainChain, elemSize);
+  std::vector<size_t>::iterator idx = qIndices.begin();
+  while (idx != qIndices.end()) {
+    if (*idx == *std::max_element(qIndices.begin(), qIndices.end()))
+      _binaryInsert(vec, *idx, mainChain, elemSize, true);
+    else
+      _binaryInsert(vec, *idx, mainChain, elemSize, false);
+    idx++;
+  }
 
   Utils::dbgPrint("fj", "mainChain after sorting:");
   Utils::dbgPrintConti(mainChain);

@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:03 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/11 11:21:17 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/13 15:23:24 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,11 @@ class PmergeMe {
         const size_t& i, const size_t& pairDist, std::vector<u32>& vec);
     std::vector<size_t> _getQueueIndices(
         size_t maxIdx, size_t pairSize, size_t elemSize);
+    void _binaryInsert(std::vector<u32>& vec,
+        size_t                           idx,
+        std::vector<u32>&                mc,
+        size_t                           elemSize,
+        bool                             first);
     void _fordJohnson(u32 depth, std::vector<u32>& vec);
 
     void _insertionSort();

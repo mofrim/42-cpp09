@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:38 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/13 17:47:27 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/14 12:59:48 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,14 +125,12 @@ void PmergeMe::_pairSwap(
 }
 
 // the magical mystical Jakobsthal sequence
-// NOTE: actually it is (2^n - (-1)^n)/3 which yields a zero for n = 0. but we
-// will see what fits better for the code.
 u32 PmergeMe::_jakobsthal(const u32& k) const
 {
   return (pow(2, k + 1) + pow(-1, k)) / 3;
-  // return (pow(2, k) - pow(-1, k)) / 3;
 }
 
+// simple function for printing the jakobstahl-sequence up to param
 void PmergeMe::printJakobsthal(const u32& k) const
 {
   for (u32 i = 0; i <= k; i++)
@@ -156,73 +154,56 @@ void _copyElem(
     dest.push_back(src[idx - pairSize + i]);
 }
 
-// main resource: https://en.wikipedia.org/wiki/Binary_search
-// FIXME: this is not yet optimal and i would really like to understand what is
-// exactly going on here. for now it works, but i am pretty sure we can avoid
-// the final comparison
+// the insertion algorithm using my version of binary-search which is not using
+// the `middle` number but the `right` number as the target, which somehow felt
+// more logic to me.
+// all the calculations involving `elemSize` exist to take the variable size of
+// an `elem` into account.
 void PmergeMe::_binaryInsert(std::vector<u32>& vec,
     size_t                                     idx,
+    size_t                                     mainIdx,
     std::vector<u32>&                          mc,
     size_t                                     elemSize,
-    bool                                       first)
+    bool                                       isHighestIdxElem)
 {
   size_t l      = elemSize - 1;
-  size_t r      = mc.size() - 1;
+  size_t r      = mainIdx;
   size_t target = 0;
   size_t m      = 0;
   while (l < r) {
     m = l + ((r - l) / (2 * elemSize)) * elemSize;
-    Utils::dbgPrint("_binaryInsert",
-        "l = " + Utils::toString(l) + ", m = " + Utils::toString(m) +
-            ", r = " + Utils::toString(r) + ", idx = " + Utils::toString(idx) +
-            ", vec[idx] = " + Utils::toString(vec[idx]));
-    // if (vec[idx] < mc[m] ) {
-    if (_lessThan(vec[idx], mc[m])) {
-      Utils::dbgPrint("_binaryInsert",
-          "mc[m] = " + Utils::toString(mc[m]) + ", vec[idx] = " +
-              Utils::toString(vec[idx]) + ", m = " + Utils::toString(m));
+    if (_lessThan(vec[idx], mc[m]))
       r = m;
-    }
     else
       l = m + elemSize;
   }
 
-  // HACK:
-  // FIXME: should normally be clear from the way intervalls are partitioned
-  // QUESTION: shouldn't this be + elemSize maybe? or (vec[idx] > mc[r] && r ==
-  // mc.size() - 1)
-
-  // if (r == elemSize - 1 || r != mc.size() - 1)
-  //   target = r;
-  // else
-  //   target = r + (_lessThan(mc[r], vec[idx])) * elemSize;
-  if (first && r == mc.size() - 1)
+  // only if we are trying to insert the the elem with the highest index check
+  // _and_ the target value would be the last elem in the chain, check if we
+  // ware greater than that. this is bc, only the elem with the highest idx can
+  // be a left-over elem which might be greater than anything in the main-chain
+  // so far.
+  if (isHighestIdxElem && r == mainIdx)
     target = r + (_lessThan(mc[r], vec[idx])) * elemSize;
   else
     target = r;
 
-  Utils::dbgPrint("_binaryInsert", "targetIdx = " + Utils::toString(target));
-
   // std::vector::insert inserts elements _before_ the specified position
   // as we have localized the leading number of a pair we have to skip back to
-  // the smaller end of an element. i.e. in index calculus
-  for (size_t i = 0; i < elemSize; i++)
+  // the smaller end of an element. i.e. in index calculus `- elemSize + 1`
+  for (size_t i = 0; i < elemSize; i++) {
     mc.insert(mc.begin() + target - elemSize + 1, vec[idx - i]);
-  Utils::dbgPrint("_binaryInsert", "mainchain after insert:");
-  Utils::dbgPrintConti(mc);
-  Utils::dbgPrint("_binaryInsert",
-      "Number of Comparisons: " + Utils::toString(_compCounter));
+  }
 }
 
 // returns a vector containing the sequence of indices following the
-// jakobsthal-ordering. the b_t_k from the book.
-// the magical calculation
+// jakobsthal-ordering. the b_t_k from the book. the magical calculation
 //
 //    (j-1) * pairSize + elemSize - 1
 //
-// maps the determined theoretical idx to the matching idx in the current
-// main container and makes it point to the "larger" which is important one
-// for the comparisons
+// maps the determined theoretical idx to the matching idx in the current main
+// container (not the main-chain!) and makes it point to the "larger" which is
+// important one for the comparisons.
 std::vector<size_t> PmergeMe::_getQueueIndices(
     size_t maxIdx, size_t pairSize, size_t elemSize)
 {
@@ -250,7 +231,6 @@ std::vector<size_t> PmergeMe::_getQueueIndices(
 
 void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
 {
-  Utils::dbgPrintConti(vec);
   size_t pairSize = pow(2, depth);
 
   if (pairSize > vec.size())
@@ -258,83 +238,28 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
 
   size_t elemSize = pow(2, depth - 1);
 
+  // ------=[ (i)  the first step in the algorithm: swap inside pairs ]=----- //
+
   for (size_t i = pairSize - 1; i < _size; i += pairSize)
     if (_lessThan(_vecNums[i], _vecNums[i - elemSize]))
       _pairSwap(i, elemSize, vec);
 
-  // Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
-  //     "Num of Comparisons after swap: " + Utils::toString(_compCounter));
+  // --------------------------=[ (ii)  recursion ]=------------------------- //
 
   _fordJohnson(depth + 1, vec);
 
-  // Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
-  //     "Num of Comparisons after recursion: " +
-  //     Utils::toString(_compCounter));
+  // --------=[ (iii)  the real thing where, all the magic happens ]=-------- //
 
-  // floor(n/2)
-  size_t numOfPairs = vec.size() / pairSize;
-
-  // ceil(n/2)
-  size_t numOfPairsCeil  = ceil((float)vec.size() / pairSize);
-  size_t leftOverNums    = vec.size() % elemSize;
+  size_t numOfPairs      = vec.size() / pairSize;
   size_t leftOverElems   = (vec.size() % pairSize) / elemSize;
   size_t sizeOfQueue     = numOfPairs - 1 + leftOverElems;
   size_t sizeOfMainChain = numOfPairs + 1;
 
   // if there is no full elem in the queue -> go up one depth-level
-  if (sizeOfQueue == 0) {
-    Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")", "");
+  if (sizeOfQueue == 0)
     return;
-  }
 
-  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
-      "numOfPairs = " + Utils::toString(numOfPairs) +
-          ", numOfPairsCeil = " + Utils::toString(numOfPairsCeil) +
-          ", elemSize = " + Utils::toString(elemSize) +
-          ", pairSize = " + Utils::toString(pairSize) +
-          ", leftOverElems = " + Utils::toString(leftOverElems) +
-          ", leftOverNums = " + Utils::toString(leftOverNums));
-
-  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
-      "sizeOfMainChain = " + Utils::toString(sizeOfMainChain) +
-          ", sizeOfQueue = " + Utils::toString(sizeOfQueue));
-
-  // DEBUG: print the main-chain AND the queue
-  if (DEBUG) {
-    std::cout << "The Main-Chain:\n  ";
-    size_t a_max = (sizeOfMainChain - 1) * pairSize;
-    for (size_t i = elemSize - 1; i < a_max;) {
-      _printElem(vec, i, elemSize);
-      if (i < pairSize - 1)
-        i += elemSize;
-      else
-        i += pairSize;
-    }
-    std::cout << std::endl;
-
-    std::cout << "The Queue:\n  ";
-    if (sizeOfQueue == 0)
-      std::cout << "(null)";
-    for (size_t i = pairSize + elemSize - 1; i < _size; i += pairSize)
-      _printElem(vec, i, elemSize);
-    std::cout << std::endl;
-  }
-
-  // now...
-  // - take an elem from the queue (following jakobsthal ordering)
-  // - insert it into main-chain
-  // - update main-chain info in order to respect the new member 😬
-  //
-  // ... well i think from here on it will be hard to work completely in-place.
-  // maybe i need to keep track of the last idx of any insertable elem. bc, the
-  // container up to this idx will only be re-arranged. meaning: i can work with
-  // a completely new container copy at first containining the initial
-  // main-chain, but then grows as queue-elems get inserted, finally i can
-  // overwrite _vecNums starting from the begin with the final main-chain after
-  // each step. elems, that are not in the queue won't be touched and are always
-  // at the end.
-
-  // prepare the main-chain
+  // construct the main-chain
   std::vector<u32> mainChain;
   size_t           a_max = (sizeOfMainChain - 1) * pairSize;
   for (size_t i = elemSize - 1; i < a_max;) {
@@ -344,53 +269,52 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
     else
       i += pairSize;
   }
-  Utils::dbgPrint("fj", "mainChain before sorting:");
-  Utils::dbgPrintConti(mainChain);
-  Utils::dbgPrint("fj", "vec before sorting:");
-  Utils::dbgPrintConti(vec);
-
-  // -------------------=[   do the funky jakobsthal algo ]=-------------------
 
   // TODO: maybe make most of those variables class private members. or design a
   // struct to carry them along more efficiently
   std::vector<size_t> qIndices =
       _getQueueIndices(numOfPairs + leftOverElems, pairSize, elemSize);
 
-  Utils::dbgPrint("fj", "qIndices:");
-  Utils::dbgPrintConti(qIndices);
-  for (size_t i = 0; i < qIndices.size(); i++)
-    std::cout << (qIndices[i] - elemSize + 1) / pairSize + 1 << " ";
-  std::cout << std::endl;
-
-  std::vector<size_t>::iterator idx = qIndices.begin();
-  while (idx != qIndices.end()) {
-    int prevComps = _compCounter;
-    if (*idx == *std::max_element(qIndices.begin(), qIndices.end()))
-      _binaryInsert(vec, *idx, mainChain, elemSize, true);
-    else
-      _binaryInsert(vec, *idx, mainChain, elemSize, false);
-    idx++;
-    Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
-        "Comps done: " + Utils::toString(_compCounter - prevComps));
+  // construct a vector containing the corresponding lead-numbers to the
+  // qIndices. that is the a_i's for the b_i's we have in our queue. pay
+  // attention to not include left-over elems which will not have a
+  // corresponding a_i!
+  std::vector<u32> qCorrespondants;
+  size_t           qMax = *std::max_element(qIndices.begin(), qIndices.end());
+  for (std::vector<size_t>::iterator it = qIndices.begin();
+      it != qIndices.end();
+      it++)
+  {
+    if (*it == qMax && leftOverElems)
+      continue;
+    qCorrespondants.push_back(vec[*it + elemSize]);
   }
 
-  Utils::dbgPrint("fj", "mainChain after sorting:");
-  Utils::dbgPrintConti(mainChain);
+  // here starts the main algorithm which is inserting the elems from the queue
+  // into the main-chain. a little hacky is the location of the corresponding
+  // main-chain elem in order to reduce number of comparisons. so, possibly...
+  //
+  // TODO: find a way to to locate the corresponding elem in the main-chain
+  // without comparisons :|
+  std::vector<size_t>::iterator queueIdx = qIndices.begin();
+  std::vector<u32>::iterator    corresp  = qCorrespondants.begin();
+  while (queueIdx != qIndices.end()) {
+    if (*queueIdx == qMax && leftOverElems)
+      _binaryInsert(
+          vec, *queueIdx, mainChain.size() - 1, mainChain, elemSize, true);
+    else {
+      size_t mainIdx = mainChain.size() - 1;
+      for (size_t i = 0; i < mainChain.size(); i++) {
+        if (mainChain[i] == *corresp)
+          mainIdx = i;
+      }
+      _binaryInsert(vec, *queueIdx, mainIdx, mainChain, elemSize, false);
+      corresp++;
+    }
+    queueIdx++;
+  }
 
+  // fill in the now sorted elems into the container
   for (size_t i = 0; i < mainChain.size(); i++)
     vec[i] = mainChain[i];
-
-  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
-      "Num of Comparisons at the end of this level: " +
-          Utils::toString(_compCounter));
-}
-
-void PmergeMe::_insertionSort()
-{
-  Utils::dbgPrintConti(_vecNums);
-  for (size_t i = 1; i < _vecNums.size(); i++) {
-    for (size_t j = i; j > 0; j--)
-      if (_lessThan(_vecNums[j], _vecNums[j - 1]))
-        std::swap(_vecNums[j - 1], _vecNums[j]);
-  }
 }

@@ -6,7 +6,7 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/04/11 08:05:48 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/04/14 12:29:40 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -62,6 +62,9 @@ fclean: clean
 	rm -f $(NAME)
 
 #### Tests ####
+
+tester: $(NAME)
+	./pm-tester.sh -q go quick
 
 test: $(NAME)
 	@nums="`shuf -i 1-100000 -n 42 | tr "\n" " "`"; echo "generated nums:"; \

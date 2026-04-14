@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:03 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/13 15:23:24 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/14 12:12:10 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,12 +62,11 @@ class PmergeMe {
         size_t maxIdx, size_t pairSize, size_t elemSize);
     void _binaryInsert(std::vector<u32>& vec,
         size_t                           idx,
+        size_t                           mainIdx,
         std::vector<u32>&                mc,
         size_t                           elemSize,
         bool                             first);
     void _fordJohnson(u32 depth, std::vector<u32>& vec);
-
-    void _insertionSort();
 
   public:
     PmergeMe(int ac, char **av);

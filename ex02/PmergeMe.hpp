@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:03 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/15 15:25:37 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/15 17:01:45 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,18 +55,28 @@ class PmergeMe {
     bool _parseValidateInput(T& conti);
 
     // the main algorithmic functions
-    u32  _jakobsthal(const u32& num) const;
-    void _pairSwap(
-        const size_t& i, const size_t& pairDist, std::vector<u32>& vec);
-    std::vector<size_t> _getQueueIndices(
+
+    u32 _jakobsthal(const u32& num) const;
+
+    template <typename T >
+    void _printElem(T& arr, size_t idx, size_t pairSize);
+
+    template <typename T >
+    void _copyElem(T& src, T& dest, size_t idx, size_t pairSize);
+
+    template <typename T >
+    void _pairSwap(const size_t& i, const size_t& pairSize, T& vec);
+
+    template < template <typename, typename> class T>
+    T<size_t, std::allocator<size_t> > _getQueueIndices(
         size_t maxIdx, size_t pairSize, size_t elemSize);
-    void _binaryInsert(std::vector<u32>& vec,
-        size_t                           idx,
-        size_t                           mainIdx,
-        std::vector<u32>&                mc,
-        size_t                           elemSize,
-        bool                             first);
-    void _fordJohnson(u32 depth, std::vector<u32>& vec);
+
+    template <typename T >
+    void _binaryInsert(
+        T& vec, size_t idx, size_t mainIdx, T& mc, size_t elemSize, bool first);
+
+    template <template <typename, typename> class T>
+    void _fordJohnson(T<u32, std::allocator<u32> >& vec, u32 depth = 1);
 
   public:
     PmergeMe(int ac, char **av);
@@ -81,4 +91,5 @@ class PmergeMe {
     bool mergeInsertSort();
 };
 
+#include "PmergeMe-FJ.tpp"
 #include "PmergeMe-Utils.tpp"

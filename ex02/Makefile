@@ -6,7 +6,7 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/04/15 15:26:03 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/04/15 15:46:38 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,7 @@ SRC  	= main.cpp PmergeMe.cpp Utils.cpp
 OBJDIR	= obj
 OBJS		= $(patsubst %.cpp,$(OBJDIR)/%.o,$(SRC))
 CPP			= c++
-HDRS		= PmergeMe.hpp PmergeMe-Utils.tpp Utils.hpp
+HDRS		= PmergeMe.hpp PmergeMe-Utils.tpp PmergeMe-FJ.tpp Utils.hpp
 
 INCDIR = ./inc
 

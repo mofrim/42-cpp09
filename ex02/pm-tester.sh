@@ -77,7 +77,7 @@ function optimalNumberTest() {
 	for key in ${!optimalArr[@]}; do
 		echo -n "Testing for n = $key, should be <= ${optimalArr[key]} "
 		for ((i=1; i < $testNum; i++)); do
-			res=$(./PmergeMe `shuf -i 1-100 -n $key | tr "\n" " "` | grep "_compCounter" | cut -d " " -f 2)
+			res=$(./PmergeMe `shuf -i 1-100 -n $key | tr "\n" " "` | grep "Comparisons" | cut -d " " -f 2)
 			# echo "res: $res" 
 			# echo "optimalArr[key]: ${optimalArr[key]}" 
 			if [ $res -gt ${optimalArr[key]} ]; then

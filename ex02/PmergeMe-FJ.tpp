@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 15:42:35 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/15 17:57:58 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/15 20:46:01 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <iostream>
 
 // returns a vector containing the sequence of indices following the
 // jakobsthal-ordering. the b_t_k from the book. the magical calculation

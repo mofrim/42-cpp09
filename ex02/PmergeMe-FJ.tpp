@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 15:42:35 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/15 17:18:49 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/15 17:57:58 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,7 @@ void PmergeMe::_fordJohnson(T<u32, std::allocator<u32> >& arr, u32 depth)
   // ------=[ (i)  the first step in the algorithm: swap inside pairs ]=----- //
 
   for (size_t i = pairSize - 1; i < _size; i += pairSize)
-    if (_lessThan(_vecNums[i], _vecNums[i - elemSize]))
+    if (_lessThan(arr[i], arr[i - elemSize]))
       _pairSwap(i, elemSize, arr);
 
   // --------------------------=[ (ii)  recursion ]=------------------------- //

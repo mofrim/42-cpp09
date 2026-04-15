@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:38 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/15 17:28:37 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/15 17:57:10 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,20 +66,20 @@ void PmergeMe::printBefore() const
 }
 
 // only printing the vector here, as deque should contain the same.
-void PmergeMe::printAfter() const
-{
-  std::cout << "After: ";
-  for (size_t i = 0; i < _size; i++)
-    std::cout << _vecNums[i] << (i != _size - 1 ? " " : "");
-  std::cout << std::endl;
-}
 // void PmergeMe::printAfter() const
 // {
 //   std::cout << "After: ";
 //   for (size_t i = 0; i < _size; i++)
-//     std::cout << _deqNums[i] << (i != _size - 1 ? " " : "");
+//     std::cout << _vecNums[i] << (i != _size - 1 ? " " : "");
 //   std::cout << std::endl;
 // }
+void PmergeMe::printAfter() const
+{
+  std::cout << "After: ";
+  for (size_t i = 0; i < _size; i++)
+    std::cout << _deqNums[i] << (i != _size - 1 ? " " : "");
+  std::cout << std::endl;
+}
 
 void PmergeMe::printCompCounter() const
 {
@@ -112,14 +112,14 @@ bool PmergeMe::mergeInsertSort()
   if (_parseValidateInput(_vecNums) == KO)
     return KO;
   _fordJohnson(_vecNums);
+  _endClock   = clock();
+  _timeVec    = ((float)(_endClock - _startClock) / CLOCKS_PER_SEC) * 1000;
+  _startClock = clock();
+  _parseValidateInput(_deqNums);
+  _compCounter = 0;
+  _fordJohnson(_deqNums);
   _endClock = clock();
-  _timeVec  = ((float)(_endClock - _startClock) / CLOCKS_PER_SEC) * 1000;
-  // _startClock = clock();
-  // _parseValidateInput(_deqNums);
-  // _compCounter = 0;
-  // _fordJohnson(_deqNums);
-  // _endClock = clock();
-  // _timeDeq  = ((float)(_endClock - _startClock) / CLOCKS_PER_SEC) * 1000;
+  _timeDeq  = ((float)(_endClock - _startClock) / CLOCKS_PER_SEC) * 1000;
   return OK;
 }
 

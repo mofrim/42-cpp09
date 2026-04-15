@@ -6,7 +6,7 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/04/15 15:46:38 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/04/15 20:38:04 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -74,6 +74,10 @@ test10: $(NAME)
 	@nums="`shuf -i 1-100 -n 10 | tr "\n" " "`"; echo "generated nums:"; \
 		echo $$nums; ./$(NAME) $$nums
 
+test21: $(NAME)
+	@nums="`shuf -i 1-100 -n 21 | tr "\n" " "`"; echo "generated nums:"; \
+		echo $$nums; ./$(NAME) $$nums
+
 test33: $(NAME)
 	@nums="`shuf -i 1-100 -n 33 | tr "\n" " "`"; echo "generated nums:"; \
 		echo $$nums; ./$(NAME) $$nums
@@ -83,7 +87,15 @@ test50: $(NAME)
 		echo $$nums; ./$(NAME) $$nums
 
 test200: $(NAME)
-	@nums="`shuf -i 1-100 -n 50 | tr "\n" " "`"; echo "generated nums:"; \
+	@nums="`shuf -i 1-1000 -n 200 | tr "\n" " "`"; echo "generated nums:"; \
+		echo $$nums; ./$(NAME) $$nums
+
+test500: $(NAME)
+	@nums="`shuf -i 1-1000 -n 500 | tr "\n" " "`"; echo "generated nums:"; \
+		echo $$nums; ./$(NAME) $$nums
+
+test1000: $(NAME)
+	@nums="`shuf -i 1-100000 -n 1000 | tr "\n" " "`"; echo "generated nums:"; \
 		echo $$nums; ./$(NAME) $$nums
 
 test3000: $(NAME)

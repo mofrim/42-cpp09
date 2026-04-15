@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:38 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/15 17:57:10 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/15 20:42:12 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@ PmergeMe::PmergeMe(int size, char **args):
 
 // ---------------------------=[ Other stuff... ]=--------------------------- //
 
+// quick and dirty time printing func
 void PmergeMe::printTime(e_contiTypes conti) const
 {
   std::cout << "Time to process a range of " << _size << " elements with "
@@ -57,6 +58,7 @@ void PmergeMe::printTime(e_contiTypes conti) const
             << (conti == VEC ? _timeVec : _timeDeq) << " ms" << std::endl;
 }
 
+// print the unsorted array
 void PmergeMe::printBefore() const
 {
   std::cout << "Before: ";
@@ -65,14 +67,7 @@ void PmergeMe::printBefore() const
   std::cout << std::endl;
 }
 
-// only printing the vector here, as deque should contain the same.
-// void PmergeMe::printAfter() const
-// {
-//   std::cout << "After: ";
-//   for (size_t i = 0; i < _size; i++)
-//     std::cout << _vecNums[i] << (i != _size - 1 ? " " : "");
-//   std::cout << std::endl;
-// }
+// print the sorted array
 void PmergeMe::printAfter() const
 {
   std::cout << "After: ";
@@ -81,11 +76,13 @@ void PmergeMe::printAfter() const
   std::cout << std::endl;
 }
 
+// print the total number of comparisons used
 void PmergeMe::printCompCounter() const
 {
   std::cout << "Comparisons: " << _compCounter << std::endl;
 }
 
+// is the number string given as param a positive integer?
 bool PmergeMe::_isPosInt(char *nstr)
 {
   char *p = nstr;
@@ -106,6 +103,8 @@ bool PmergeMe::_isPosInt(char *nstr)
 
 // ----------------------=[ where the magic happens ]=---------------------- //
 
+// the program routine running the Ford-Johnson algorithm first for std::vector
+// and then for std::deque recording the execution time of each run.
 bool PmergeMe::mergeInsertSort()
 {
   _startClock = clock();
@@ -123,7 +122,7 @@ bool PmergeMe::mergeInsertSort()
   return OK;
 }
 
-// the magical mystical Jakobsthal sequence
+// the mystical Jakobsthal sequence
 u32 PmergeMe::_jakobsthal(const u32& k) const
 {
   return (pow(2, k + 1) + pow(-1, k)) / 3;

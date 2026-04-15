@@ -6,12 +6,16 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:38:24 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/15 17:56:47 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/15 20:45:18 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+// One major learning with this exercise certainly is, that you can do normal
+// array-access with std::deque. There is no need to always use iterators. Also
+// std::deque might be quicker for insertion at the beginning of the array, but
+// it certainly isn't for insertion in the middle.
+
 #include "PmergeMe.hpp"
-#include "Utils.hpp"
 
 #include <iostream>
 

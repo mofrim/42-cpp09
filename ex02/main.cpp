@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:38:24 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/15 20:48:17 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/04/15 20:53:59 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 // std::deque might be quicker for insertion at the beginning of the array, but
 // it certainly isn't for insertion in the middle.
 
-// At!
 #include "PmergeMe.hpp"
 
 #include <iostream>

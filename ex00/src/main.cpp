@@ -6,9 +6,10 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:14 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 11:09:31 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/05/05 12:15:22 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "BitcoinExchange.hpp"
 #include "InFile.hpp"
 #include "constants.hpp"

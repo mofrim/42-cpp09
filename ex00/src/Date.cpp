@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/20 11:49:07 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 13:32:35 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/05/05 12:36:05 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -247,6 +247,7 @@ bool Date::operator<=(const Date& o) const
 
 // -----------------------=[ out-of-class operator ]=----------------------- //
 
+// printing op for easy output of Dates
 std::ostream& operator<<(std::ostream& os, const Date& d)
 {
   os << d.getDateStr();

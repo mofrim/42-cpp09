@@ -58,19 +58,6 @@ bool BitcoinExchange::init()
   return OK;
 }
 
-void BitcoinExchange::_printFile(InFile& file)
-{
-  std::string line;
-  while (!std::getline(file.getFile(), line).eof() || !file.good()) {
-    std::cout << "got line: " << line << std::endl;
-  }
-}
-
-void BitcoinExchange::printValues() const
-{
-  std::cout << "TBD" << std::endl;
-}
-
 bool BitcoinExchange::_parseDB()
 {
   try {
@@ -96,11 +83,15 @@ bool BitcoinExchange::_parseDB()
     _db.addRow(row.first, row.second);
     line_cnt++;
   }
-  if (DEBUG)
+  if (DEBUG) {
     _db.print();
+    std::cout << std::endl;
+  }
   return OK;
 }
 
+// processes the input file. First the header is being checked for correctness
+// and then each line is being handled.
 bool BitcoinExchange::processData(InFile& dataFile)
 {
   if (!dataFile.good() || !_readyToProcessInput)

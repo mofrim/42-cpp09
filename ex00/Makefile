@@ -6,7 +6,7 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/04/03 21:34:15 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/05/05 12:38:54 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -54,7 +54,7 @@ clean:
 	rm -rf $(OBJDIR)
 
 val: $(NAME)
-	val --leak-check=full --leak-kind=all -- ./$(NAME)
+	valgrind --leak-check=full -- ./$(NAME) input.txt
 
 bear: fclean
 	bear -- make
@@ -78,16 +78,6 @@ tests-run:
 
 tests-clean:
 	@make -C tests fclean
-
-# TEST_DIR = tests
-# TEST_SRCS_BASE = btc_tests.cpp test_utils.cpp
-# TEST_SRCS_FILES = CSVParser_tests.cpp Date_tests.cpp CSVTable_tests.cpp
-# TEST_SRCS = $(patsubst %.cpp,$(TEST_DIR)/%.cpp,$(TEST_SRCS_BASE))
-# TEST_SRCS += $(patsubst %.cpp,$(TEST_DIR)/%.cpp,$(TEST_SRCS_FILES))
-# TESTHDR = $(TEST_DIR)/all_tests.hpp
-# tests: $(TEST_SRCS) $(SRC)
-# 	$(CPP) $(CFLAGS) -I. -o btc_tests $^
-# 	./btc_tests
 
 .PHONY: all clean fclean re bear run valgrind tests tests-run tests-clean \
 	debug debug-run

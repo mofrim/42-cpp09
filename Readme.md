@@ -13,10 +13,10 @@ cat /dev/random | head -c 10000000 > moep.dat && ./btc moep.dat
 
 ### TODOs
 
-- [ ] refactor:
+- [x] refactor:
   - remove unnecessary / obsolete / bloated stuff
   - fix / shape overall code-logic
-- [ ] final tests / provide more tests
+- [x] final tests / provide more tests
 
 ### Milestones
 

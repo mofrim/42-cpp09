@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/04 17:46:49 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/05 17:46:19 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/05/05 13:03:14 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,10 +64,14 @@ bool RPN::printResult()
 }
 
 // @brief parses a rpn-string
-// @description parses the tokens from cmdline. will fail invalid symbols are
+//
+// @description parses the tokens from cmdline. will fail if invalid symbols are
 // used. also does a little syntax-checking in the end: the number of
 // number-tokens must always be one more than the number of operators because
-// every operator is binary.
+// every operator is binary!
+// Reads the string from the end and pushes found tokens to the stack. This
+// makes the leftmost tokens end up on the top of stack.
+//
 // @return a boolean value true, if parsing went fine, false if not.
 bool RPN::_rpnParser(const std::string& str)
 {
@@ -109,6 +113,7 @@ bool RPN::_rpnParser(const std::string& str)
   return OK;
 }
 
+// the operations we support here
 bool RPN::_isValidOpChar(char c)
 {
   if (c == '+' || c == '-' || c == '*' || c == '/')
@@ -117,12 +122,24 @@ bool RPN::_isValidOpChar(char c)
 }
 
 // @brief the main calculation logic is implemented in here
-// @decription
 // @throws std::runtime_error if we have a syntactically malformed cmdline like
 // "1 + 2" or in the single semantically wrong case possible: div by zero.
 // @return int result
 //
-// TODO: The Algorithm explained...
+// Explanation for the Algorithm:
+//
+// This is where std::stack is really shining! We take numbers from the top
+// of the _rpnStack until we reach the first op. if there have not been at
+// least 2 numbers the op can act on (they are all binary ops!) something is
+// fishy and we error out.
+// If everything is fine we take the last to numbers and the first op we
+// encoutered and let this op act on those numbers. the result is then pushed
+// back to the top of the nums-stack.
+//
+// That's it.
+//
+// Because we ensured in earlier steps that there are enough ops to consume all
+// numbers we will always end up with an empty _rpnStack.
 int RPN::_rpnCalc()
 {
   std::stack<int>        nums;
@@ -140,6 +157,7 @@ int RPN::_rpnCalc()
       nums.pop();
       int a = nums.top();
       nums.pop();
+
       switch (_rpnStack.top().type) {
       case OP_PLUS:
         nums.push(a + b);
@@ -160,6 +178,7 @@ int RPN::_rpnCalc()
       case NUM:
         break;
       }
+
       _rpnStack.pop();
     }
   }

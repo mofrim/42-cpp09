@@ -6,7 +6,7 @@
 #    By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/01 11:45:58 by fmaurer           #+#    #+#              #
-#    Updated: 2026/04/04 17:47:40 by fmaurer          ###   ########.fr        #
+#    Updated: 2026/05/05 12:44:43 by fmaurer          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -52,7 +52,7 @@ clean:
 	rm -rf $(OBJDIR)
 
 val: $(NAME)
-	val --leak-check=full --leak-kind=all -- ./$(NAME)
+	valgrind --leak-check=full --show-leak-kinds=all -- ./$(NAME)
 
 bear: fclean
 	bear -- make
@@ -65,17 +65,4 @@ fclean: clean
 
 re: fclean $(NAME)
 
-tests:
-	@cd testing && ./update_tests.sh
-	@make -C testing
-	@cd testing && ./run_tests
-
-tests-run:
-	@make -C testing
-	@cd testing && ./run_tests
-
-tests-clean:
-	@make -C tests fclean
-
-.PHONY: all clean fclean re bear run valgrind tests tests-run tests-clean \
-	debug debug-run
+.PHONY: all clean fclean re bear run valgrind debug debug-run

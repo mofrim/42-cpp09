@@ -6,13 +6,14 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 16:40:02 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/05/05 11:39:29 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/05/05 14:56:31 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Utils.hpp"
 #include "constants.hpp"
 
+#include <cerrno>
 #include <cmath>
 #include <cstdlib>
 #include <iostream>

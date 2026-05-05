@@ -13,6 +13,8 @@ int main()
   nl();
   test_isValidValue();
   nl();
+  test_strip();
+  nl();
   print_final_result();
   if (g_GlobalResult == OK)
     print_test_result(OK, "All tests passed 8)");

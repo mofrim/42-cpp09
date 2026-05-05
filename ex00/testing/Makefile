@@ -34,7 +34,8 @@ TEST_SRCS			= test_main.cpp \
 		test_CSVTable.cpp \
 		test_Date.cpp \
 		test_isPosFloatStr.cpp \
-		test_isValidValue.cpp 
+		test_isValidValue.cpp \
+		test_strip.cpp 
 
 TEST_HDRS			= test_utils.hpp
 

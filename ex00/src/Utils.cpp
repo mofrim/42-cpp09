@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/23 16:40:02 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/04 13:54:11 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/05/05 11:39:29 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,19 +42,25 @@ Utils::~Utils()
 // @brief remove leading and trailing whitespace chars from string
 std::string& Utils::strip(std::string& str)
 {
-  if (str.length() == 0)
+  if (str.empty())
     return str;
   std::string::iterator it0 = str.begin();
-  while (isspace(*it0))
-    it0++;
+  while (isspace(*it0) && it0 != str.end())
+    ++it0;
+
+  if (it0 == str.end()) {
+    str.clear();
+    return str;
+  }
+
   std::string::iterator it1 = str.end();
 
-  // annoyingly have to take a step backwards because str.end() is one past the
-  // end and migth actually be no ws char.
+  // take a step backwards because str.end() is one past the end of str
   --it1;
 
-  while (isspace(*it1))
+  while (isspace(*it1) && it1 != it0) {
     --it1;
+  }
 
   // yep. and again, the range-ctor is excluding the end. this is not what we
   // want, so we need to increment.
@@ -62,6 +68,7 @@ std::string& Utils::strip(std::string& str)
   // NOTE: this can fail with std::length_error exception when the string, we
   // are trying to create here is longer than std::string::max_size(). this is
   // why we wrap it.
+
   try {
     str = std::string(it0, ++it1);
   } catch (const std::length_error& e) {

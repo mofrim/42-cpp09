@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/15 15:42:35 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/15 20:46:01 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/05/05 14:36:52 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -137,8 +137,8 @@ void PmergeMe::_fordJohnson(T<u32, std::allocator<u32> >& arr, u32 depth)
       i += pairSize;
   }
 
-  // TODO: maybe make most of those variables class private members. or design a
-  // struct to carry them along more efficiently
+  // container of the available jakobsthal indices mapped to the real current
+  // container `arr`
   T<size_t, std::allocator<size_t> > qIndices =
       _getQueueIndices<T>(numOfPairs + leftOverElems, pairSize, elemSize);
 
@@ -160,10 +160,7 @@ void PmergeMe::_fordJohnson(T<u32, std::allocator<u32> >& arr, u32 depth)
 
   // here starts the main algorithm which is inserting the elems from the queue
   // into the main-chain. a little hacky is the location of the corresponding
-  // main-chain elem in order to reduce number of comparisons. so, possibly...
-  //
-  // TODO: find a way to locate the corresponding elem in the main-chain
-  // without comparisons :|
+  // main-chain elem in order to reduce number of comparisons.
   typename T<size_t, std::allocator<size_t> >::iterator queueIdx =
       qIndices.begin();
   typename T<u32, std::allocator<u32> >::iterator corresp =

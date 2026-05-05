@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   PmergeMe.cpp                                       :+:      :+:    :+:   */
+/*   PmergeMe-withDBG.cpp                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:38 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/14 12:43:07 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/05/05 14:32:53 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -304,7 +304,7 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
   // now...
   // - take an elem from the queue (following jakobsthal ordering)
   // - insert it into main-chain
-  // - update main-chain info in order to respect the new member 😬
+  // - update main-chain info in order to respect the new member
   //
   // ... well i think from here on it will be hard to work completely in-place.
   // maybe i need to keep track of the last idx of any insertable elem. bc, the

@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:03 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/15 17:01:45 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/05/05 14:31:35 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ class PmergeMe {
     bool _isPosInt(char *nstr);
 
     // using a template here, bc subjects demands us to track timing per
-    // container for data-management + sorting. so i nee to have 2 seperate
+    // container for data-management + sorting. so i need to have 2 seperate
     // functions doing the same thing for each container type, deque & vec.
     template <typename T>
     bool _parseValidateInput(T& conti);

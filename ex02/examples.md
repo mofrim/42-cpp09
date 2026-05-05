@@ -192,7 +192,3 @@ void _pairSwap(i, PairDist)
   }
 }
 ```
-
-## The insertion part using Jakobsthal-numbers
-
-

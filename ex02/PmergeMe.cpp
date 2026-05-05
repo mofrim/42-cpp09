@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 16:37:38 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/14 12:59:48 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/05/05 15:11:19 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -231,6 +231,8 @@ std::vector<size_t> PmergeMe::_getQueueIndices(
 
 void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
 {
+  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")", "");
+  Utils::dbgPrintConti(vec);
   size_t pairSize = pow(2, depth);
 
   if (pairSize > vec.size())
@@ -259,6 +261,37 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
   if (sizeOfQueue == 0)
     return;
 
+  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+      "numOfPairs = " + Utils::toString(numOfPairs) +
+          ", elemSize = " + Utils::toString(elemSize) +
+          ", pairSize = " + Utils::toString(pairSize) +
+          ", leftOverElems = " + Utils::toString(leftOverElems));
+
+  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+      "sizeOfMainChain = " + Utils::toString(sizeOfMainChain) +
+          ", sizeOfQueue = " + Utils::toString(sizeOfQueue));
+
+  // DEBUG: print the main-chain AND the queue
+  if (DEBUG) {
+    std::cout << "The Main-Chain:\n  ";
+    size_t a_max = (sizeOfMainChain - 1) * pairSize;
+    for (size_t i = elemSize - 1; i < a_max;) {
+      _printElem(vec, i, elemSize);
+      if (i < pairSize - 1)
+        i += elemSize;
+      else
+        i += pairSize;
+    }
+    std::cout << std::endl;
+
+    std::cout << "The Queue:\n  ";
+    if (sizeOfQueue == 0)
+      std::cout << "(null)";
+    for (size_t i = pairSize + elemSize - 1; i < _size; i += pairSize)
+      _printElem(vec, i, elemSize);
+    std::cout << std::endl;
+  }
+
   // construct the main-chain
   std::vector<u32> mainChain;
   size_t           a_max = (sizeOfMainChain - 1) * pairSize;
@@ -270,10 +303,19 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
       i += pairSize;
   }
 
-  // TODO: maybe make most of those variables class private members. or design a
-  // struct to carry them along more efficiently
+  Utils::dbgPrint(
+      "fj depth(" + Utils::toString(depth) + ")", "mainChain before sorting:");
+  Utils::dbgPrintConti(mainChain);
+  Utils::dbgPrint(
+      "fj depth(" + Utils::toString(depth) + ")", "vec before sorting:");
+  Utils::dbgPrintConti(vec);
+
   std::vector<size_t> qIndices =
       _getQueueIndices(numOfPairs + leftOverElems, pairSize, elemSize);
+
+  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+      "qIndices - real Jakobsthal nums:");
+  Utils::dbgPrintConti(qIndices);
 
   // construct a vector containing the corresponding lead-numbers to the
   // qIndices. that is the a_i's for the b_i's we have in our queue. pay
@@ -290,6 +332,10 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
     qCorrespondants.push_back(vec[*it + elemSize]);
   }
 
+  Utils::dbgPrint(
+      "fj depth(" + Utils::toString(depth) + ")", "qCorrepsondants:");
+  Utils::dbgPrintConti(qCorrespondants);
+
   // here starts the main algorithm which is inserting the elems from the queue
   // into the main-chain. a little hacky is the location of the corresponding
   // main-chain elem in order to reduce number of comparisons. so, possibly...
@@ -299,6 +345,7 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
   std::vector<size_t>::iterator queueIdx = qIndices.begin();
   std::vector<u32>::iterator    corresp  = qCorrespondants.begin();
   while (queueIdx != qIndices.end()) {
+    int prevComps = _compCounter;
     if (*queueIdx == qMax && leftOverElems)
       _binaryInsert(
           vec, *queueIdx, mainChain.size() - 1, mainChain, elemSize, true);
@@ -311,10 +358,17 @@ void PmergeMe::_fordJohnson(u32 depth, std::vector<u32>& vec)
       _binaryInsert(vec, *queueIdx, mainIdx, mainChain, elemSize, false);
       corresp++;
     }
+
     queueIdx++;
+    Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+        "Comps done: " + Utils::toString(_compCounter - prevComps));
   }
 
   // fill in the now sorted elems into the container
   for (size_t i = 0; i < mainChain.size(); i++)
     vec[i] = mainChain[i];
+
+  Utils::dbgPrint("fj depth(" + Utils::toString(depth) + ")",
+      "Num of Comparisons at the end of this level: " +
+          Utils::toString(_compCounter));
 }

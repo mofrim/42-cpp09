@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 13:01:14 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/05/05 12:15:22 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/05/05 15:25:36 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,15 +26,20 @@ int main(int ac, char **av)
     return EXIT_FAILURE;
   }
 
-  InFile dbFile;
+  InFile      dbFile;
+  std::string dbFname;
 
-  if (ac == 4 && !strcmp(av[2], "-d"))
+  if (ac == 4 && !strcmp(av[2], "-d")) {
     dbFile.setFile(av[3]);
-  else
+    dbFname = av[3];
+  }
+  else {
     dbFile.setFile("data.csv");
+    dbFname = "data.csv";
+  }
 
   if (!dbFile.good()) {
-    std::cout << "Error: could not open db-file '" << av[3] << "'!"
+    std::cout << "Error: could not open db-file '" << dbFname << "'!"
               << std::endl;
     return EXIT_FAILURE;
   }

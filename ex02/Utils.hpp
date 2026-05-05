@@ -6,7 +6,7 @@
 /*   By: fmaurer <fmaurer42@posteo.de>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/03 21:15:20 by fmaurer           #+#    #+#             */
-/*   Updated: 2026/04/09 16:01:00 by fmaurer          ###   ########.fr       */
+/*   Updated: 2026/05/05 10:41:59 by fmaurer          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ class Utils {
     ~Utils();
 
   public:
-    static std::string& strip(std::string& str);
     static void dbgPrint(const std::string& prefix, const std::string& msg);
 
     template <typename T>
